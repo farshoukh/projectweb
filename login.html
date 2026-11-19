@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+
+    <main class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="eyebrow">Welcome Back</span>
+                <h1>Log In to <span>Account</span></h1>
+                <p>Enter your details to access your saved restaurants and orders.</p>
+            </div>
+
+            <form class="auth-form" action="/login" method="POST">
+                <label>
+                    Email Address
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+
+                <label>
+                    <span class="auth-label-row">
+                        <span>Password</span>
+                        <a href="forgot-password.html">Forgot password?</a>
+                    </span>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </label>
+
+                <button type="submit" class="button">Log In</button>
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account? <a href="signup.html">Sign up</a>
+            </p>
+        </div>
+    </main>
+
+</body>
+</html>

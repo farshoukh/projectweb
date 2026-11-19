@@ -1,21 +1,29 @@
-# Qr2Menu
-CMPS246 Final Lab Project
+# QR2Menu
 
-# Team members: 
-        - Hussein Farshoukh
-        - Asil Hdedeh
+**CMPS 246 Final Lab Project**  
+A digital menu management platform built with HTML, CSS, JavaScript, and PHP that lets restaurants and cafes manage menus in real time and generate scannable QR codes for customers.
 
-# Project Description:
-QR2Menu is a digital menu management platform designed for restaurants, coffee shops, and other businesses. It allows business owners to create and manage menus, edit items, categories, and prices, and generate QR codes that customers can scan to instantly access their menus. It provides a convenient, modern alternative to printed menus, making menu updates easier and menus accessible anytime
+## Team Members & Contributions
+- **Hussein Farshoukh:** [Frontend (HTML/CSS), Landing Page, Login & Sign Up Pages]
+- **Asil Hdedeh:** [MySQL Database]
 
-# ✨ Main Features
-	•	QR Code Generation: Generate unique QR codes for digital menus.
-	•	Digital Menu Management: Create and manage menus through an easy-to-use interface.
-	•	Item Management: Add, edit, and remove menu items.
-	•	Category Management: Organize menu items into categories.
-	•	Price Management: Update item prices whenever needed.
-	•	Instant Updates: Changes made to a menu are reflected immediately without generating or printing a new menu.
-	•	Mobile-Friendly Menus: Customers can access menus directly from their smartphones.
-	•	Online Accessibility: Customers can browse menus even when they are not physically present at the business.
+## Setup Steps
+1. **Install a local PHP server:**
+   - Download and install **XAMPP**, **WAMP**, or **MAMP**.
+2. **Place the project in the server root folder:**
+   - Extract the `qr2menu` folder into `htdocs` (XAMPP) or `www` (WAMP)
+3. **Start Apache and MySQL:**
+   - Open your server control panel and start both **Apache** and **MySQL**.
+4. **Import the database:**
+   - Open `http://localhost/phpmyadmin` in your browser.
+   - Create a new database named `qr2menu`.
+   - Click **Import** and upload the `.sql` file located in the project folder.
+5. **Check database connection settings:**
+   - Verify that your PHP database config file (e.g., `db.php` or `config.php`) matches your local MySQL username (`root`) and password (`""`).
+6. **Launch the website:**
+   - Open your browser and go to `http://localhost/qr2menu/`.
 
-
+## Test Admin Account
+Use these credentials to test the business owner dashboard:
+- **Email:** `admin@qr2menu.com`
+- **Password:** `Admin1234!`
