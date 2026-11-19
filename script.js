@@ -34,7 +34,7 @@ restaurantGrid.innerHTML = restaurants.map((restaurant) => `
       <p>${restaurant.description}</p>
       <div class="card-bottom">
         <span class="cuisine">${restaurant.cuisine}</span>
-        <a class="view-menu" href="#contact">View menu →</a>
+        <a class="view-menu" href="#">View menu →</a>
       </div>
     </div>
   </article>
