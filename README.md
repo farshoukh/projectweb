@@ -27,3 +27,11 @@ A digital menu management platform built with HTML, CSS, JavaScript, and PHP tha
 Use these credentials to test the business owner dashboard:
 - **Email:** `admin@qr2menu.com`
 - **Password:** `Admin1234!`
+
+
+## Image credits:
+1- [Unsplash](https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85)
+
+2- [Unsplash](https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=900&q=85)
+
+3- [Unsplash](https://images.unsplash.com/photo-1550547660-d9450f859349?w=900&q=85)

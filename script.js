@@ -40,18 +40,19 @@ restaurantGrid.innerHTML = restaurants.map((restaurant) => `
   </article>
 `).join("");
 
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
+// Click the hamburger: show or hide the links
 menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  navLinks.classList.toggle("open");
 });
 
+// Click a link: close the menu
 document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -61,4 +62,3 @@ document.getElementById("contact-form").addEventListener("submit", (event) => {
     "Thanks! This is a demo form and your message has not been sent.";
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();

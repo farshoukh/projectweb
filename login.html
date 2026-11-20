@@ -1,42 +1,82 @@
 <!DOCTYPE html>
+<!-- Tells the browser this is an HTML5 document -->
 <html lang="en">
+
+<!-- ============================================================
+     HEAD: page settings (not visible on the page itself)
+     ============================================================ -->
 <head>
+    <!-- Character encoding: lets the page display all characters correctly -->
     <meta charset="UTF-8">
+    <!-- Makes the page responsive: width matches the device screen (important for mobile) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Text shown in the browser tab -->
     <title>Log In</title>
+    <!-- Links the same stylesheet used by the rest of the site, so the design stays consistent -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 </head>
+
 <body>
 
+    <!-- ============================================================
+         MAIN: the whole login page content
+         "auth-page" is the full-page wrapper (usually used to center the card)
+         ============================================================ -->
     <main class="auth-page">
+
+        <!-- The card: the white box in the middle that holds everything -->
         <div class="auth-card">
+
+            <!-- ====================================================
+                 CARD HEADER: small label, title, and short description
+                 ==================================================== -->
             <div class="auth-header">
+                <!-- Small text above the title -->
                 <span class="eyebrow">Welcome Back</span>
+                <!-- Page title; "Account" is in a span so it can be colored/highlighted in CSS -->
                 <h1>Log In to <span>Account</span></h1>
+                <!-- Short explanation under the title -->
                 <p>Enter your details to access your saved restaurants and orders.</p>
             </div>
 
-            <form class="auth-form" action="/login" method="POST">
+            <!-- ====================================================
+                 LOGIN FORM
+                 method="POST"    -> sends data in the request body (not visible in the URL, safer for passwords)
+                 ==================================================== -->
+            <form class="auth-form" action="#" method="POST">
+
+                <!-- Field 1: Email -->
                 <label>
                     Email Address
+                    <!-- type="email" = browser checks the email format automatically
+                         name="email" = the key the server receives the value under
+                         required     = browser blocks submission if empty -->
                     <input type="email" name="email" placeholder="you@example.com" required>
                 </label>
 
+                <!-- Field 2: Password -->
                 <label>
+                    <!-- Label row: the word "Password" on one side -->
                     <span class="auth-label-row">
                         <span>Password</span>
-                        <a href="forgot-password.html">Forgot password?</a>
                     </span>
+                    <!-- type="password" = hides the characters while typing -->
                     <input type="password" name="password" placeholder="Enter your password" required>
                 </label>
 
+                <!-- Submit button: sends the form to /login -->
                 <button type="submit" class="button">Log In</button>
             </form>
 
+            <!-- ====================================================
+                 CARD FOOTER: link for users who don't have an account yet
+                 ==================================================== -->
             <p class="auth-footer">
                 Don't have an account? <a href="signup.html">Sign up</a>
             </p>
