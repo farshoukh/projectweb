@@ -1,12 +1,20 @@
 :root {
-  --navy: #26384a; /* main brand color: headings, logo, nav */
-  --navy-deep: #172638; /* darker navy for deep backgrounds */
-  --orange: #ff6500; /* accent color: buttons, highlights, links */
-  --orange-soft: #fff0e7; /* very light orange: icon backgrounds, focus glow */
-  --ink: #1e2b39; /* default body text color */
-  --muted: #718091; /* grey-blue for secondary / description text */
-  --paper: #ffffff;  /* page background (white) */
-  --surface: #f6f8fa; /* light grey surface */
+  --navy: #26384a;
+  /* main brand color: headings, logo, nav */
+  --navy-deep: #172638;
+  /* darker navy for deep backgrounds */
+  --orange: #ff6500;
+  /* accent color: buttons, highlights, links */
+  --orange-soft: #fff0e7;
+  /* very light orange: icon backgrounds, focus glow */
+  --ink: #1e2b39;
+  /* default body text color */
+  --muted: #718091;
+  /* grey-blue for secondary / description text */
+  --paper: #ffffff;
+  /* page background (white) */
+  --surface: #f6f8fa;
+  /* light grey surface */
   --line: #e9edf1;
   --shadow: 0 22px 60px rgba(28, 45, 63, .10);
 }
@@ -16,7 +24,8 @@
 }
 
 html {
-  scroll-behavior: smooth; /* Smooth scrolling when clicking anchor links (e.g. "Contact" in the nav) */
+  scroll-behavior: smooth;
+  /* Smooth scrolling when clicking anchor links (e.g. "Contact" in the nav) */
 }
 
 /* Page-wide defaults: font, text color, background */
@@ -29,18 +38,21 @@ body {
 
 
 a {
-  color: inherit; /* Links inherit the surrounding text color */
-  text-decoration: none; /* Remove underline from links */
+  color: inherit;
+  /* Links inherit the surrounding text color */
+  text-decoration: none;
+  /* Remove underline from links */
 }
 
 button,
 input,
 textarea {
-  font: inherit; /* Form controls don't inherit fonts by default, so we force them to */
+  font: inherit;
+  /* Form controls don't inherit fonts by default, so we force them to */
 }
 
 
- 
+
 /* =====================================================================
    3. LAYOUT HELPER
    ---------------------------------------------------------------------
@@ -63,12 +75,14 @@ textarea {
   border-bottom: 1px solid #e9edf1cc;
   position: sticky;
   top: 0;
-  z-index: 20; /* keeps the header above all other content */
+  z-index: 20;
+  /* keeps the header above all other content */
   backdrop-filter: blur(14px);
 }
 
-.navbar { /* Flexbox: logo on the left, links on the right */
-  display: flex; 
+.navbar {
+  /* Flexbox: logo on the left, links on the right */
+  display: flex;
   justify-content: space-between;
   align-items: center;
 }
@@ -87,11 +101,13 @@ textarea {
 .brand-logo {
   width: 39px;
   height: 39px;
-  object-fit: contain;  /* keeps logo proportions, never stretched */
+  object-fit: contain;
+  /* keeps logo proportions, never stretched */
 }
 
 .brand-two {
-  color: var(--orange); /* Second half of the brand name is colored orange (two-tone logo text) */
+  color: var(--orange);
+  /* Second half of the brand name is colored orange (two-tone logo text) */
 }
 
 .nav-links {
@@ -104,13 +120,15 @@ textarea {
   font-size: 14px;
   font-weight: 600;
   color: #697787;
-  transition: color .2s;  /* smooth color change on hover */
+  transition: color .2s;
+  /* smooth color change on hover */
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: var(--navy);
 }
+
 /*
  One reusable .button class
 */
@@ -148,6 +166,7 @@ textarea {
   background: none;
   padding: 8px;
 }
+
 /* The three little bars of the hamburger icon */
 .menu-toggle span {
   display: block;
@@ -169,6 +188,7 @@ textarea {
   overflow: hidden;
   background: radial-gradient(circle at 82% 48%, #fff4ec 0, #fff 38%);
 }
+
 /* CSS Grid: two equal columns (text on the left, image on the right) */
 .hero-grid {
   display: grid;
@@ -176,6 +196,7 @@ textarea {
   align-items: center;
   gap: 65px;
 }
+
 /* Small uppercase label above the heading */
 .eyebrow {
   display: inline-flex;
@@ -256,56 +277,90 @@ h1 span,
   width: 21px;
   height: 21px;
   display: grid;
-  place-items: center;       /* centers the content both ways */
-  border-radius: 50%;        /* 50% radius = perfect circle */
+  place-items: center;
+  /* centers the content both ways */
+  border-radius: 50%;
+  /* 50% radius = perfect circle */
   color: #2e9a69;
   background: #e5f6ed;
   font-weight: 800;
 }
 
 .hero-visual {
-  min-height: 480px;       /* Ensures the hero section stays tall enough for all layers */
-  position: relative;      /* Sets the boundary for absolute children (.visual-glow & .floating-tag) */
-  display: flex;           /* Uses Flexbox to perfectly center the main image and background glow */
-  align-items: center;     /* Vertically centers flex items */
-  justify-content: center; /* Horizontally centers flex items */
+  min-height: 480px;
+  /* Ensures the hero section stays tall enough for all layers */
+  position: relative;
+  /* Sets the boundary for absolute children (.visual-glow & .floating-tag) */
+  display: flex;
+  /* Uses Flexbox to perfectly center the main image and background glow */
+  align-items: center;
+  /* Vertically centers flex items */
+  justify-content: center;
+  /* Horizontally centers flex items */
 }
 
-.hero-visual > img {
-  position: relative;      /* Required so z-index can lift the image above the glow */
-  z-index: 2;              /* Places the image on the middle layer (above glow, below tags) */
-  display: block;          /* Removes default inline spacing underneath the image */
-  width: 100%;             /* Allows the image to scale down on smaller screens */
-  max-width: 540px;        /* Caps the maximum width so it doesn't look oversized on large monitors */
-  height: auto;            /* Preserves the original aspect ratio while scaling */
-  max-height: 500px;       /* Prevents tall images from overflowing the hero container */
-  object-fit: contain;     /* Guarantees the entire image fits without cropping or distortion */
+.hero-visual>img {
+  position: relative;
+  /* Required so z-index can lift the image above the glow */
+  z-index: 2;
+  /* Places the image on the middle layer (above glow, below tags) */
+  display: block;
+  /* Removes default inline spacing underneath the image */
+  width: 100%;
+  /* Allows the image to scale down on smaller screens */
+  max-width: 540px;
+  /* Caps the maximum width so it doesn't look oversized on large monitors */
+  height: auto;
+  /* Preserves the original aspect ratio while scaling */
+  max-height: 500px;
+  /* Prevents tall images from overflowing the hero container */
+  object-fit: contain;
+  /* Guarantees the entire image fits without cropping or distortion */
 }
 
 .visual-glow {
-  position: absolute;      /* Removed from document flow so it doesn't push the image aside */
-  z-index: 0;              /* Sits on the bottom layer behind the hero image */
-  width: 390px;            /* Sets fixed circle width */
-  height: 390px;           /* Matches width to form a perfect square before rounding */
-  border-radius: 50%;      /* Turns the square box into a circle */
-  background: #ffe8d9;     /* Soft peach accent color behind the subject */
-  filter: blur(2px);       /* Gently softens the edges for a subtle glow effect */
+  position: absolute;
+  /* Removed from document flow so it doesn't push the image aside */
+  z-index: 0;
+  /* Sits on the bottom layer behind the hero image */
+  width: 390px;
+  /* Sets fixed circle width */
+  height: 390px;
+  /* Matches width to form a perfect square before rounding */
+  border-radius: 50%;
+  /* Turns the square box into a circle */
+  background: #ffe8d9;
+  /* Soft peach accent color behind the subject */
+  filter: blur(2px);
+  /* Gently softens the edges for a subtle glow effect */
 }
 
 /* White "floating" info cards that overlap the hero image */
 .floating-tag {
-  position: absolute;      /* Lets us pin tags anywhere over the image using top/left/right/bottom */
-  z-index: 4;              /* Highest layer so badges always float cleanly on top of the image */
-  display: flex;           /* Aligns badge icon and text side-by-side */
-  align-items: center;     /* Vertically centers the icon and text inside the pill */
-  gap: 8px;                /* Adds clean spacing between the icon and text */
-  background: white;       /* High-contrast card surface so text is easy to read over the image */
-  padding: 12px 16px;      /* Comfortable internal breathing room (12px top/bottom, 16px left/right) */
-  border-radius: 11px;     /* Smooth rounded corners matching modern UI card styling */
-  color: var(--navy);      /* Uses CSS custom property (variable) for consistent brand color */
-  font-size: 11px;         /* Compact, readable label size */
-  font-weight: 700;        /* Bold weight for quick scannability */
-  box-shadow: var(--shadow); /* Uses theme shadow variable to create visual depth above the photo */
+  position: absolute;
+  /* Lets us pin tags anywhere over the image using top/left/right/bottom */
+  z-index: 4;
+  /* Highest layer so badges always float cleanly on top of the image */
+  display: flex;
+  /* Aligns badge icon and text side-by-side */
+  align-items: center;
+  /* Vertically centers the icon and text inside the pill */
+  gap: 8px;
+  /* Adds clean spacing between the icon and text */
+  background: white;
+  /* High-contrast card surface so text is easy to read over the image */
+  padding: 12px 16px;
+  /* Comfortable internal breathing room (12px top/bottom, 16px left/right) */
+  border-radius: 11px;
+  /* Smooth rounded corners matching modern UI card styling */
+  color: var(--navy);
+  /* Uses CSS custom property (variable) for consistent brand color */
+  font-size: 11px;
+  /* Compact, readable label size */
+  font-weight: 700;
+  /* Bold weight for quick scannability */
+  box-shadow: var(--shadow);
+  /* Uses theme shadow variable to create visual depth above the photo */
 }
 
 .tag-top {
@@ -757,77 +812,80 @@ h1 span,
 .auth-footer a:hover {
   text-decoration: underline;
 }
- .shop-selector {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            background-color: #f5f5f5;
-            border: 1px solid #ed7134;
-            border-radius: 8px;
-            padding: 32px;
-            width: 100%;
-            max-width: 400px;
-            box-sizing: border-box;
-        }
 
-        .shop-selector h2 {
-            font-size: 24px;
-            font-weight: bold;
-            margin: 0;
-            text-align: center;
-            color: #222;
-        }
+.shop-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #f5f5f5;
+  border: 1px solid #ed7134;
+  border-radius: 8px;
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+.shop-selector h2 {
+  font-size: 34px;
+  letter-spacing: -1.8px;
+  color: var(--navy);
+  line-height: 1.04;
+  font-weight: 800;
+}
 
-        .form-group label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #555;
-        }
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-        .form-group select {
-            padding: 10px 12px;
-            font-size: 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            background-color: #fff;
-            cursor: pointer;
-        }
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
 
-        .form-group select:focus {
-            outline: none;
-            border-color: #ed7134;
-        }
+.form-group select {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+}
 
-        .btn-create {
-            background-color: #ed7134;
-            color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            padding: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
+.form-group select:focus {
+  outline: none;
+  border-color: #ed7134;
+}
 
-        .btn-create:hover {
-            background-color: #d65f24;
-        }
-        #back-arrow {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-weight: bold;
-            font-size: 18px;
-            color: #ed7134;
-            cursor: pointer;
-        }
+.btn-create {
+  background-color: #ed7134;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-create:hover {
+  background-color: #d65f24;
+}
+
+#back-arrow {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #ed7134;
+  cursor: pointer;
+}
+
 @media (max-width: 700px) {
   .auth-card {
     padding: 26px 21px;
@@ -902,10 +960,10 @@ h1 span,
   }
 
   .nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
 
   .hero {
