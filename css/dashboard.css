@@ -1,0 +1,331 @@
+/* ---------- Basics ---------- */
+
+/* Colors used across the page - change them here */
+:root {
+    --accent: #ff6b35;
+    --accent-dark: #e85a26;
+    --accent-light: #fff0ea;
+    --border: #e3e3e3;
+    --text: #222;
+    --gray: #777;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    color: var(--text);
+    background-color: #f8f8f6;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+    background-color: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.brand-logo {
+    height: 36px;
+}
+
+.brand-two {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-small {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+/* ---------- Page layout ---------- */
+
+.dashboard {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ---------- QR page ---------- */
+
+.qr-section {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.qr-form h2 {
+    margin-bottom: 20px;
+}
+
+.qr-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.qr-form input {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.qr-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.qr-form button {
+    margin-right: 8px;
+}
+
+.qr-preview {
+    text-align: center;
+}
+
+.qr-image {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.qr-preview .button {
+    margin: 0 3px;
+}
+
+/* ---------- Items page ---------- */
+
+.items-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.items-top input {
+    padding: 10px;
+    width: 220px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+/* Add category form */
+.add-category-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.add-category-form input {
+    width: 300px;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.items-top input:focus,
+.add-category-form input:focus,
+.add-item-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Category cards */
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.category-card {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    margin-bottom: 15px;
+    background-color: var(--accent-light);
+    border-bottom: 1px solid var(--border);
+}
+
+/* One item row */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin: 0 20px 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.item-image {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #eee;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h4 {
+    margin-bottom: 5px;
+}
+
+.item-info p {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.item-price {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Edit and delete icons */
+.icon-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.icon-button {
+    padding: 5px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+}
+
+
+.delete-button:hover {
+    color: red;
+}
+
+/* Add item form inside each category */
+.add-item-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    background-color: #fafafa;
+    border-top: 1px solid var(--border);
+}
+
+.add-item-form input[type="text"],
+.add-item-form input[type="number"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .item {
+        flex-wrap: wrap;
+    }
+
+    .items-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

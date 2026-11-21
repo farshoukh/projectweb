@@ -2,10 +2,15 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--  Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
@@ -14,33 +19,45 @@
 
 <body>
 
+    <!-- Sign-up page content -->
     <main class="auth-page">
+
+        <!-- Sign-up card -->
         <div class="auth-card">
+
+            <!-- Welcome message and page title -->
             <div class="auth-header">
                 <span class="eyebrow">Get Started</span>
                 <h1>Create an <span>Account</span></h1>
                 <p>Join today to start exploring menus and ordering faster.</p>
             </div>
 
+            <!-- Sign-up form -->
             <form class="auth-form" action="#" method="POST">
+
+                <!-- Full name field -->
                 <label>
                     Full Name
                     <input type="text" name="name" placeholder="Enter your name" required>
                 </label>
 
+                <!-- Email field -->
                 <label>
                     Email Address
                     <input type="email" name="email" placeholder="you@example.com" required>
                 </label>
 
+                <!-- Password field (minimum 8 characters) -->
                 <label>
                     Password
                     <input type="password" name="password" placeholder="At least 8 characters" minlength="8" required>
                 </label>
 
+                <!-- Submit button -->
                 <button type="submit" class="button">Sign Up</button>
             </form>
 
+            <!-- Link to the login page -->
             <p class="auth-footer">
                 Already have an account? <a href="login.html">Log in</a>
             </p>

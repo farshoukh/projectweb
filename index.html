@@ -1,22 +1,16 @@
 <!DOCTYPE html>
-<!-- Tells the browser this is an HTML5 document -->
 <html lang="en">
 
-<!-- ============================================================
-     HEAD: page settings (not visible on the page itself)
-     ============================================================ -->
-
 <head>
-  <!-- Character encoding: lets the page display all characters correctly (✓, →, ▦, ✉...) -->
+  <!-- Page settings -->
   <meta charset="UTF-8">
-  <!-- Makes the page responsive: width matches the device screen (important for mobile) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Text shown in the browser tab -->
   <title>QR2Menu</title>
-  <!-- Links the external stylesheet that controls all the design/layout -->
-  <link rel="stylesheet" href="styles.css">
 
-  <!-- Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--  Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,27 +18,24 @@
 
 <body>
 
-  <!-- ============================================================
-       HEADER / NAVBAR: logo, navigation links, and sign-up button
-       ============================================================ -->
+  <!-- Header and navigation -->
   <header class="site-header">
     <nav class="navbar container">
 
-      <!-- Brand: logo image + the "qr2menu" name (the "2" is wrapped in a span so it can be styled differently) -->
+      <!-- Website logo and name -->
       <a class="brand" href="#home">
         <img src="assets/logo.png" alt="logo" class="brand-logo">
         <span>qr<span class="brand-two">2</span>menu</span>
       </a>
 
-      <!-- Navigation links: each href="#id" scrolls to the section with that id on this page -->
+      <!-- Links to the main sections -->
       <div class="nav-links">
-        <!-- "active" class highlights the current page/section -->
         <a class="nav-link active" href="#home">Home</a>
         <a class="nav-link" href="#menus">Menus</a>
         <a class="nav-link" href="#contact">Contact</a>
       </div>
 
-      <!-- Sign Up button: goes to a separate page (signup.html) -->
+      <!-- Sign-up button and mobile menu button -->
       <div class="nav-actions">
         <a class="button button-small" href="signup.html">Sign Up</a>
         <button class="menu-toggle" type="button">
@@ -56,61 +47,45 @@
     </nav>
   </header>
 
-  <!-- ============================================================
-       MAIN: all the main page content lives inside <main>
-       ============================================================ -->
   <main>
-
-    <!-- ========================================================
-         SECTION 1: HERO (the first thing visitors see)
-         Left side = text + buttons, right side = image
-         ======================================================== -->
+    <!-- Hero section -->
     <section class="hero section" id="home">
-      <!-- hero-grid: two-column layout (text | image) -->
       <div class="container hero-grid">
 
-        <!-- LEFT COLUMN: headline, description, buttons, note -->
+        <!-- Hero text and buttons -->
         <div class="hero-copy">
-          <!-- Main title; "one scan" is in a span so it can be colored/highlighted in CSS -->
           <h1>Your menu,<br><span>one scan</span> away.</h1>
 
-          <!-- Short description under the title -->
           <p class="hero-description">
             Create a digital menu, keep it up to date, and let your customers
             explore your offerings with a simple QR code.
           </p>
 
-          <!-- Call-to-action buttons -->
+          <!-- Hero buttons -->
           <div class="hero-actions">
-            <!-- Primary button (href="#" is a placeholder: no destination yet) -->
             <a class="button" href="#">Get started</a>
-            <!-- Secondary text link that scrolls down to the restaurants section -->
             <a class="text-button" href="#menus">
               Explore restaurants <span>→</span>
             </a>
           </div>
 
-          <!-- Small reassurance note with a check icon -->
+          <!-- Short message below the buttons -->
           <div class="hero-note">
             <div class="note-icon">✓</div>
             <span>No printed menus. No hassle. Just scan and enjoy.</span>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: mockup image with decorative floating elements -->
+        <!-- Hero image and floating labels -->
         <div class="hero-visual">
-          <!-- Soft glowing background behind the image (decoration only) -->
           <div class="visual-glow"></div>
 
-          <!-- Floating badge at the top of the image -->
           <div class="floating-tag tag-top">
             <span class="tag-check">✓</span> Menu updated!
           </div>
 
-          <!-- Main hero image: mockup of a digital restaurant menu -->
           <img src="assets/mock.png" alt="Digital restaurant menu">
 
-          <!-- Floating badge at the bottom of the image with a qr code svg icon -->
           <div class="floating-tag tag-bottom">
             <svg class="qr-mini" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -118,74 +93,60 @@
             </svg>
             Scan. Browse. Enjoy.
           </div>
-
-
-          
         </div>
       </div>
     </section>
 
-    <!-- Horizontal line separating the hero from the next section -->
     <hr>
 
-    <!-- ========================================================
-         SECTION 2: POPULAR RESTAURANTS (id="menus")
-         The restaurant cards are NOT written here: script.js
-         fills the empty #restaurant-grid div dynamically.
-         ======================================================== -->
+    <!-- Popular restaurants section -->
     <section class="section restaurants-section" id="menus">
       <div class="container">
 
-        <!-- Section heading: title on the left, "Explore all" link on the right -->
+        <!-- Section title and desktop link -->
         <div class="section-heading">
           <div>
             <span class="eyebrow">A taste of what's out there</span>
             <h2>Popular <span>restaurants</span></h2>
           </div>
 
-          <!-- Shown on desktop only (hidden on mobile via CSS) -->
           <a class="text-button desktop-link" href="#menus">
             Explore all menus <span>→</span>
           </a>
         </div>
 
-        <!-- Empty container: JavaScript (script.js) inserts the restaurant cards here using this id -->
+        <!-- JavaScript adds the restaurant cards here -->
         <div class="restaurant-grid" id="restaurant-grid"></div>
 
-        <!-- Same "Explore all" link, but shown on mobile only (below the cards) -->
+        <!-- Link shown on mobile screens -->
         <a class="text-button mobile-link" href="#menus">
           Explore all menus <span>→</span>
         </a>
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 3: CALL-TO-ACTION BAND (colored banner)
-         Encourages restaurant owners to get started
-         ======================================================== -->
+    <!-- Sign-up call-to-action section -->
     <section class="cta-band" id="signup">
       <div class="container cta-content">
-        <!-- Banner text -->
+
+        <!-- Call-to-action text -->
         <div>
           <span class="eyebrow eyebrow-light">Ready to go digital?</span>
           <h2>Make your menu<br>work smarter.</h2>
         </div>
 
-        <!-- Button that scrolls down to the contact form -->
         <a class="button button-light" href="#contact">Let's get started</a>
 
-        <!-- Decorative circle in the background (styled in CSS) -->
+        <!-- Decorative background circle -->
         <div class="cta-orbit"></div>
       </div>
     </section>
 
-    <!-- ========================================================
-         SECTION 4: CONTACT (text on the left, form on the right)
-         ======================================================== -->
+    <!-- Contact section -->
     <section class="section contact-section" id="contact">
       <div class="container contact-grid">
 
-        <!-- LEFT COLUMN: heading, text, and a small detail line -->
+        <!-- Contact information -->
         <div class="contact-copy">
           <span class="eyebrow">We're here to help</span>
           <h2>Let's talk<br><span>menus.</span></h2>
@@ -194,48 +155,43 @@
             Send us a message and let's make it happen.
           </p>
 
-          <!-- Small line with an envelope icon -->
           <div class="contact-detail">
             <span class="detail-icon">✉</span>
             <span>We'd love to hear from you.</span>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: the contact form -->
-        <!-- No action/method yet: the form is only a preview (handled by script.js via id="contact-form") -->
+        <!-- Contact form (currently a preview) -->
         <form class="contact-form" id="contact-form">
 
-          <!-- Row 1: name and email side by side -->
+          <!-- Name and email fields -->
           <div class="form-row">
             <label>
               Full name
-              <!-- "required" = browser blocks submission if empty -->
               <input type="text" name="name" placeholder="Your name" required>
             </label>
 
             <label>
               Email address
-              <!-- type="email" = browser checks the email format automatically , required means can't be kept empty-->
               <input type="email" name="email" placeholder="you@example.com" required>
             </label>
           </div>
 
-          <!-- Row 2: subject -->
+          <!-- Subject field -->
           <label>
             Subject
             <input type="text" name="subject" placeholder="How can we help?" required>
           </label>
 
-          <!-- Row 3: message (multi-line text box, 5 lines tall) -->
+          <!-- Message field -->
           <label>
             Message
             <textarea name="message" rows="5" placeholder="Write your message..." required></textarea>
           </label>
 
-          <!-- Submit button -->
           <button class="button form-submit" type="submit">Send message</button>
 
-          <!-- Notice text (id="form-notice" lets JavaScript show/change this message) -->
+          <!-- JavaScript can update this notice -->
           <p class="form-notice" id="form-notice">
             This contact form is a preview and is not connected yet.
           </p>
@@ -245,15 +201,10 @@
     </section>
   </main>
 
-  <!-- ============================================================
-       FOOTER: brand, link columns, and credits
-       ============================================================ -->
+  <!-- Footer -->
   <footer class="site-footer">
-
-    <!-- Top part of the footer: 4 columns -->
     <div class="container footer-main">
-
-      <!-- Column 1: brand name and slogan -->
+      <!-- Footer logo and description -->
       <div class="footer-brand">
         <a class="brand brand-footer" href="#home">
           <span>qr<span class="brand-two">2</span>menu</span>
@@ -261,7 +212,7 @@
         <p>Good menus make good experiences.<br>Make yours digital with QR2Menu.</p>
       </div>
 
-      <!-- Column 2: links to the page sections -->
+      <!-- Footer navigation links -->
       <div class="footer-column">
         <h3>Explore</h3>
         <a href="#home">Home</a>
@@ -269,14 +220,14 @@
         <a href="#contact">Contact</a>
       </div>
 
-      <!-- Column 3: links to get started -->
+      <!-- Links for new users -->
       <div class="footer-column">
         <h3>Get started</h3>
         <a href="signup.html">Create an account</a>
         <a href="#menus">Discover restaurants</a>
       </div>
 
-      <!-- Column 4: contact link and a small muted text -->
+      <!-- Contact link -->
       <div class="footer-column">
         <h3>Say hello</h3>
         <a href="#contact">Contact our team</a>
@@ -285,16 +236,13 @@
 
     </div>
 
-    <!-- Bottom bar of the footer: copyright and credits -->
+    <!-- Copyright and credits -->
     <div class="container footer-bottom">
       <span>&copy; QR2Menu. All rights reserved.</span>
       <span>Built by Asil Hdedeh & Hussein Farshoukh </span>
       <span>Make ur menu one scan away.</span>
     </div>
   </footer>
-
-  <!-- JavaScript file: loaded at the end of <body> so the HTML is ready before the script runs
-       (it builds the restaurant cards and handles the contact form) -->
   <script src="script.js"></script>
 </body>
 

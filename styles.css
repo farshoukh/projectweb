@@ -25,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* Smooth scrolling when clicking anchor links (e.g. "Contact" in the nav) */
+  /* Smooth scrolling when clicking anchor links */
 }
 
 /* Page-wide defaults: font, text color, background */
@@ -38,17 +38,18 @@ body {
 
 
 a {
-  color: inherit;
   /* Links inherit the surrounding text color */
-  text-decoration: none;
+  color: inherit;
   /* Remove underline from links */
+  text-decoration: none;
+
 }
 
 button,
 input,
 textarea {
-  font: inherit;
   /* Form controls don't inherit fonts by default, so we force them to */
+  font: inherit;
 }
 
 
@@ -101,18 +102,20 @@ textarea {
 .brand-logo {
   width: 39px;
   height: 39px;
-  object-fit: contain;
   /* keeps logo proportions, never stretched */
+  object-fit: contain;
 }
 
 .brand-two {
-  color: var(--orange);
   /* Second half of the brand name is colored orange (two-tone logo text) */
+  color: var(--orange);
+
 }
 
 .nav-links {
   display: flex;
   align-items: center;
+  /* Leaves a gap between links */
   gap: 37px;
 }
 
@@ -120,8 +123,8 @@ textarea {
   font-size: 14px;
   font-weight: 600;
   color: #697787;
-  transition: color .2s;
   /* smooth color change on hover */
+  transition: color .2s;
 }
 
 .nav-link:hover,
@@ -129,9 +132,7 @@ textarea {
   color: var(--navy);
 }
 
-/*
- One reusable .button class
-*/
+/* One reusable .button class*/
 .button {
   display: inline-flex;
   align-items: center;
@@ -813,78 +814,7 @@ h1 span,
   text-decoration: underline;
 }
 
-.shop-selector {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background-color: #f5f5f5;
-  border: 1px solid #ed7134;
-  border-radius: 8px;
-  padding: 32px;
-  width: 100%;
-  max-width: 400px;
-  box-sizing: border-box;
-}
 
-.shop-selector h2 {
-  font-size: 34px;
-  letter-spacing: -1.8px;
-  color: var(--navy);
-  line-height: 1.04;
-  font-weight: 800;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #555;
-}
-
-.form-group select {
-  padding: 10px 12px;
-  font-size: 15px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background-color: #fff;
-  cursor: pointer;
-}
-
-.form-group select:focus {
-  outline: none;
-  border-color: #ed7134;
-}
-
-.btn-create {
-  background-color: #ed7134;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.btn-create:hover {
-  background-color: #d65f24;
-}
-
-#back-arrow {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  font-weight: bold;
-  font-size: 18px;
-  color: #ed7134;
-  cursor: pointer;
-}
 
 @media (max-width: 700px) {
   .auth-card {

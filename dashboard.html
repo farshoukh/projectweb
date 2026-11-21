@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Manage</title>
+
+    <!-- stylesheet -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!--  Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header and navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
+
+            <!-- Website logo and name -->
+            <a class="brand" href="index.html">
+                <img src="assets/logo.png" alt="logo" class="brand-logo">
+                <span>qr<span class="brand-two">2</span>menu</span>
+            </a>
+
+            <div class="nav-links">
+                <a class="nav-link active" href="index.html">Home</a>
+                <a class="nav-link" href="items.html">Items</a>
+            </div>
+            <!-- Log out button -->
+            <div class="nav-actions">
+                <a class="button button-small" href="login.html">Log out</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard content -->
+    <main class="dashboard">
+        <!-- QR code management section -->
+        <section id="qr" class="qr-section">
+
+            <!-- QR code form -->
+            <form class="qr-form" id="qr-form">
+                <h2>QR Manage</h2>
+
+                <!-- Shop name field -->
+                <label for="shop-name">Shop name</label>
+                <input type="text" id="shop-name" placeholder="Enter your shop name" required>
+
+                <!-- Menu link field -->
+                <label for="menu-link">Menu link</label>
+                <input type="text" id="menu-link" placeholder="https://qr2menu.com/your-menu" required>
+
+                <!-- Generate and clear buttons -->
+                <button type="submit" class="button button-small">Generate</button>
+                <button type="reset" class="button button-small" id="clear-qr">Clear</button>
+            </form>
+
+            <!-- QR code preview and buttons -->
+            <div class="qr-preview">
+                <img src="assets/qr.png" alt="QR code" class="qr-image" id="qr-image">
+
+                <div>
+                    <button type="button" class="button button-small" id="download-qr">Download</button>
+                    <a href="#" class="button button-small" id="visit-menu" target="_blank">Visit</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
