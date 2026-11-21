@@ -26,15 +26,21 @@ const restaurants = [
 // Get the restaurant grid element from the HTML
 const restaurantGrid = document.getElementById("restaurant-grid");
 
+let cardsHTML = ""; // 1. Create an empty string
+
+
 // Loop through all restaurants in the restaurants array
 for (let i = 0; i < restaurants.length; i++) {
 
   // Get the current restaurant using its index
   const restaurant = restaurants[i];
 
-  // Add a restaurant card to the grid using its information
-  restaurantGrid.innerHTML += `
-    <article class="restaurant-card">
+
+  // 2. Append to the string in memory (fast, no DOM re-rendering)
+  cardsHTML +=
+    // Add a restaurant card to the grid using its information
+    `
+    <div class="restaurant-card">
       <img class="restaurant-image" src="${restaurant.image}" alt="${restaurant.name}">
 
       <div class="restaurant-info">
@@ -50,10 +56,12 @@ for (let i = 0; i < restaurants.length; i++) {
           <a class="view-menu" href="#">View menu →</a>
         </div>
       </div>
-    </article>
+    </div>
   `;
 }
 
+// 3. Inject into the DOM once
+restaurantGrid.innerHTML = cardsHTML;
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -71,7 +79,6 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 });
 
 document.getElementById("contact-form").addEventListener("submit", (event) => {
-  event.preventDefault(); // Prevent the form from submitting normally
   document.getElementById("form-notice").textContent =
     "Thanks! This is a demo form and your message has not been sent.";
 });
