@@ -40,6 +40,8 @@ CREATE TABLE menu_items (
 );
 
 
+-- insert owner data missing
+
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Olive & Thyme', 'olive-thyme');
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'The Daily Grind', 'daily-grind');
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Bun & Co.', 'bun-co');
