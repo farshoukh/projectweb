@@ -2,12 +2,11 @@
 
 include 'db.php'; //mnaamel connect aal db
 
-$sql = "SELECT *
-FROM shops
+$sql = "SELECT * FROM shops
 ORDER BY StoreID ASC
 LIMIT 3;";
-$result = mysqli_query($db, $sql) or die(mysqli_error($db));
-$shops = mysqli_fetch_assoc($result); // returns data as an ASSOCIATIVE array
+$result = $db->query($sql);
+$shops = fetch_all($result); // returns data as an ASSOCIATIVE array
 ?>
 
 
@@ -131,7 +130,6 @@ $shops = mysqli_fetch_assoc($result); // returns data as an ASSOCIATIVE array
                 <div class="restaurant-grid" id="restaurant-grid">
                     <?php foreach ($shops as $shop) { ?>
                         <div class="restaurant-card">
-                            <img src="assets/restaurant.jpg" alt="Restaurant" />
                             <h3><?php echo $shop['StoreName']; ?></h3>
                         </div>
                     <?php } ?>
