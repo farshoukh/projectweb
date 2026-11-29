@@ -3,7 +3,6 @@
 /* Colors used across the page - change them here */
 :root {
   --accent: #ff6500;
-  --accent-dark: #e85a26;
   --accent-light: #fff0ea;
   --border: #e9edf1;
   --text: #26384a;
@@ -22,7 +21,6 @@ body {
   background: var(--paper);
 }
 
-h1,
 h2,
 h3,
 h4,
@@ -156,7 +154,7 @@ p {
   border-color: var(--accent);
 }
 
-/* el dropdown */
+/* Store selector. */
 .qr-form select {
   display: block;
   width: 100%;
@@ -175,12 +173,12 @@ p {
   border-color: var(--accent);
 }
 
-/* zer + New store */
+/* New-store link. */
 .qr-form .new-store {
   margin-bottom: 20px;
 }
 
-/* the red message when the user has 3 stores */
+/* Store limit message. */
 .store-limit {
   margin-bottom: 15px;
   color: #d9534f;
@@ -362,7 +360,7 @@ p {
   color: red;
 }
 
-/* Add item form inside each category */
+/* Item form inside each category. */
 .add-item-form {
   display: flex;
   flex-wrap: wrap;

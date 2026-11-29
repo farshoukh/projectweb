@@ -13,7 +13,6 @@ CREATE TABLE shops (
     OwnerID INT NOT NULL,
     StoreName VARCHAR(150) NOT NULL,
     PageID VARCHAR(32) NOT NULL UNIQUE,
-
     FOREIGN KEY (OwnerID)
     REFERENCES users(UserID)
     ON DELETE CASCADE
@@ -39,8 +38,6 @@ CREATE TABLE menu_items (
     CHECK (Price >= 0)
 );
 
-
--- insert owner data missing
 
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Olive & Thyme', 'olive-thyme');
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'The Daily Grind', 'daily-grind');

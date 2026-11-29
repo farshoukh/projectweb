@@ -1,39 +1,38 @@
 <?php
 session_start();
-include 'db.php'; // connect to the db
+require 'db.php';
 
-// make the db return false on error (instead of stopping the page)
+// Let each query report its own result.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// if the user is not logged in, redirect to the login page
+// Only signed-in users can manage menu items.
 if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-    header("Location: login.php");
+    header('Location: login.html');
     exit;
 }
 
 $email = $_SESSION['email'];
 
-// get the user's ID from the email
-$stmt = $db->prepare("SELECT UserID FROM users WHERE Email = ?");
+// Find the signed-in user's ID.
+$stmt = $conn->prepare("SELECT UserID FROM users WHERE Email = ?");
 $stmt->bind_param("s", $email);
 $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
 $user_id = $user['UserID'];
 
-// select the first 3 stores of the user
-$stmt = $db->prepare("SELECT StoreID, StoreName, PageID FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3");
+// Load the user's stores, up to the three-store limit.
+$stmt = $conn->prepare("SELECT StoreID, StoreName, PageID FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3");
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
 $shops = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
-// choose which store to show: the one in the url (?store=2), otherwise the first one
+// Use the first store by default, or select a store requested in the URL.
 $store_id = 0;
 if (count($shops) > 0) {
     $store_id = $shops[0]['StoreID'];
 }
 if (isset($_GET['store'])) {
     $wanted = (int) $_GET['store'];
-    // only accept it if it is one of the user's stores
     foreach ($shops as $shop) {
         if ($shop['StoreID'] == $wanted) {
             $store_id = $wanted;
@@ -41,8 +40,8 @@ if (isset($_GET['store'])) {
     }
 }
 
-// get the categories of this store
-$stmt = $db->prepare("SELECT CategoryID, CategoryName FROM categories WHERE StoreID = ? ORDER BY CategoryID ASC");
+// Load the selected store's categories.
+$stmt = $conn->prepare("SELECT CategoryID, CategoryName FROM categories WHERE StoreID = ? ORDER BY CategoryID ASC");
 $stmt->bind_param("i", $store_id);
 $stmt->execute();
 $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -58,7 +57,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     <!-- stylesheet -->
     <link rel="stylesheet" href="css/dashboard.css" />
 
-    <!--  Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
+    <!-- Load the page font. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
@@ -66,7 +65,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 </head>
 
 <body>
-    <!-- Header and navigation -->
+    <!-- Main navigation. -->
     <header class="site-header">
         <nav class="navbar container">
             <!-- Website logo and name -->
@@ -77,31 +76,28 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
             <div class="nav-links">
                 <a class="nav-link active" href="home.php">Home</a>
-                <a class="nav-link" href="dashboard.php">Qr</a>
+                <a class="nav-link" href="dashboard.php">Stores</a>
             </div>
-            <!-- Log out button -->
+            <!-- Sign out. -->
             <div class="nav-actions">
-                <a class="button button-small" href="login.html">Log out</a>
+                <a class="button button-small" href="logout.php">Log out</a>
             </div>
         </nav>
     </header>
 
-    <!-- Dashboard content -->
     <main class="dashboard">
-        <!-- Items management section -->
         <section id="items" class="items-section">
             <div class="items-top">
                 <h2>Menu items</h2>
                 <input type="text" placeholder="Search items" />
             </div>
 
-            <!-- Choose a store -->
+            <!-- Choose which store's menu to display. -->
             <div class="store-selector">
                 <?php foreach ($shops as $shop) { ?>
                     <a class="store-link <?php if ($shop['StoreID'] == $store_id) {
                         echo 'active';
-                    } ?>"
-                        href="?store=<?php echo $shop['StoreID']; ?>">
+                    } ?>" href="?store=<?php echo $shop['StoreID']; ?>">
                         <?php echo htmlspecialchars($shop['StoreName']); ?>
                     </a>
                 <?php } ?>
@@ -111,7 +107,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                 <p>You don't have any stores yet.</p>
             <?php } ?>
 
-            <!-- Add a new category -->
+            <!-- Category form preview. -->
             <form class="add-category-form">
                 <input type="text" placeholder="New category name" />
                 <button type="submit" class="button button-small">
@@ -119,13 +115,13 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                 </button>
             </form>
 
-            <!-- Categories and their items -->
+            <!-- Categories and their items. -->
             <div class="categories">
 
                 <?php foreach ($categories as $category) { ?>
                     <?php
-                    // get the items of this category
-                    $stmt = $db->prepare("SELECT ItemID, ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC");
+                    // Load the category's items.
+                    $stmt = $conn->prepare("SELECT ItemID, ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC");
                     $stmt->bind_param("i", $category['CategoryID']);
                     $stmt->execute();
                     $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -135,7 +131,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                         <div class="category-header">
                             <h3><?php echo htmlspecialchars($category['CategoryName']); ?></h3>
                             <div class="icon-buttons">
-                                <!-- Edit category -->
+                                <!-- Edit category. -->
                                 <button type="button" class="icon-button">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2">
@@ -143,7 +139,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                                         <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                                     </svg>
                                 </button>
-                                <!-- Delete category -->
+                                <!-- Delete category. -->
                                 <button type="button" class="icon-button delete-button">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2">
@@ -168,7 +164,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                                 </div>
                                 <span class="item-price">$<?php echo $item['Price']; ?></span>
                                 <div class="icon-buttons">
-                                    <!-- Edit item -->
+                                    <!-- Edit item. -->
                                     <button type="button" class="icon-button">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                             stroke-width="2">
@@ -176,7 +172,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                                             <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                                         </svg>
                                     </button>
-                                    <!-- Delete item -->
+                                    <!-- Delete item. -->
                                     <button type="button" class="icon-button delete-button">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                             stroke-width="2">
@@ -190,7 +186,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                             </div>
                         <?php } ?>
 
-                        <!-- Add an item to this category -->
+                        <!-- Item form preview. -->
                         <form class="add-item-form">
                             <input type="text" placeholder="Item name" />
                             <input type="number" placeholder="Price" />

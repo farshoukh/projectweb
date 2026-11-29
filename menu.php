@@ -1,38 +1,43 @@
 <?php
-include 'db.php'; // connect to the db
+require 'db.php';
 
-// make the db return false on error (instead of stopping the page)
+// Let each query report its own result.
 mysqli_report(MYSQLI_REPORT_OFF);
 
+// Read the menu link from the URL.
+$link = $_GET['link'] ?? '';
 
-// get the link from the url (menu.php?link=olive-thyme)
-$link = "";
-if (isset($_GET['link'])) {
-    $link = $_GET['link'];
-}
-
-// find the store that has this link
-$stmt = $db->prepare("SELECT StoreID, StoreName FROM shops WHERE PageID = ?");
-$stmt->bind_param("s", $link);
+// Find the store associated with this link.
+$stmt = $conn->prepare('SELECT StoreID, StoreName FROM shops WHERE PageID = ?');
+$stmt->bind_param('s', $link);
 $stmt->execute();
 $shop = $stmt->get_result()->fetch_assoc();
 
-
-// if no store has this link, show a message and stop
+// Stop if the link does not match a store.
 if (!$shop) {
-    echo '<p style="display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-size: 20px; font-weight: bold;">
-    Menu not found.
-    </p>';
+    http_response_code(404);
+    echo '<!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menu not found</title>
+        <link rel="stylesheet" href="css/menu.css">
+    </head>
+    <body>
+        <main class="menu-page">
+            <p class="empty">Menu not found.</p>
+        </main>
+    </body>
+    </html>';
     exit;
 }
 
-
-
-// get the categories of this store
-$stmt = $db->prepare("SELECT CategoryID, CategoryName FROM categories WHERE StoreID = ? ORDER BY CategoryID ASC");
-$stmt->bind_param("i", $shop['StoreID']);
+// Load the store's categories.
+$stmt = $conn->prepare('SELECT CategoryID, CategoryName FROM categories WHERE StoreID = ? ORDER BY CategoryID ASC');
+$stmt->bind_param('i', $shop['StoreID']);
 $stmt->execute();
-$categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); // returns data as an ASSOCIATIVE array
+$categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 ?>
 <!doctype html>
 <html lang="en">
@@ -40,9 +45,9 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); // returns data as a
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?php echo htmlspecialchars($shop['StoreName']); ?> - Menu</title>
+    <title><?php echo htmlspecialchars($shop['StoreName'], ENT_QUOTES, 'UTF-8'); ?> - Menu</title>
 
-    <!-- stylesheet -->
+    <!-- Page stylesheet. -->
     <link rel="stylesheet" href="css/menu.css" />
 
     <!-- Google Fonts -->
@@ -55,31 +60,28 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); // returns data as a
 <body>
     <main class="menu-page">
 
-        <!-- Store name -->
-        <h1 class="store-name"><?php echo htmlspecialchars($shop['StoreName']); ?></h1>
+        <h1 class="store-name"><?php echo htmlspecialchars($shop['StoreName'], ENT_QUOTES, 'UTF-8'); ?></h1>
 
-        <?php if (count($categories) == 0) { ?>
+        <?php if (count($categories) === 0) { ?>
             <p class="empty">This menu is empty for now.</p>
         <?php } ?>
 
-        <!-- Categories and their items -->
+        <!-- Show each category and its menu items. -->
         <?php foreach ($categories as $category) { ?>
             <?php
-            // get the items of this category
-            $stmt = $db->prepare("SELECT ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC");
-            $stmt->bind_param("i", $category['CategoryID']);
+            $stmt = $conn->prepare('SELECT ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC');
+            $stmt->bind_param('i', $category['CategoryID']);
             $stmt->execute();
             $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             ?>
 
-            <!-- skip categories that have no items -->
             <?php if (count($items) > 0) { ?>
                 <section class="category">
-                    <h2><?php echo htmlspecialchars($category['CategoryName']); ?></h2>
+                    <h2><?php echo htmlspecialchars($category['CategoryName'], ENT_QUOTES, 'UTF-8'); ?></h2>
 
                     <?php foreach ($items as $item) { ?>
                         <div class="item">
-                            <?php if ($item['ImageURL'] != "") { ?>
+                            <?php if ($item['ImageURL'] !== '') { ?>
                                 <img src="<?php echo htmlspecialchars($item['ImageURL']); ?>"
                                     alt="<?php echo htmlspecialchars($item['ItemName']); ?>" class="item-image" />
                             <?php } ?>

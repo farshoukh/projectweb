@@ -1,115 +1,104 @@
 <?php
 session_start();
-include 'db.php'; // mnaamel connect aal db
 
-// khalli el db yraje3 false eza fi error (badal ma ynz3 el safha)
+//mn3ml connect lal database
+require 'db.php';
+
+// Let each query report its own result instead of throwing a MySQLi exception.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// eza el user mesh 3amel login, redirect 3al login page
+// mnshuf eza el user 3amel login
 if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-    header("Location: login.php");
+    // eza la , 7awlo 3al login page
+    header('Location: login.html');
     exit;
 }
-
+// mnjeeb el user email mnl session variables
 $email = $_SESSION['email'];
-$error = ""; // fadi = ma fi error
+$error = '';
 
-// jeeb el ID taba3 el user mn el email
-$stmt = $db->prepare("SELECT UserID FROM users WHERE Email = ?"); // prepare statements to prevent SQL injection and lets us bind parameters '?' to the query
-$stmt->bind_param("s", $email); //attaches $email mahal ? bl query 's' -> string
+// Find the signed-in user's ID mn l email te3o
+$stmt = $conn->prepare('SELECT UserID FROM users WHERE Email = ?'); // prepare statements to prevent SQL injection and lets us bind parameters '?' to the query
+$stmt->bind_param('s', $email); //attaches $email mahal ? bl query 's' -> string
 $stmt->execute();
-$user = $stmt->get_result()->fetch_assoc(); // return associative array
+$user = $stmt->get_result()->fetch_assoc();
 $user_id = $user['UserID'];
 
-// select awal 3 stores taba3 el user
-$stmt = $db->prepare("SELECT StoreID, StoreName, PageID FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3");
-$stmt->bind_param("i", $user_id); //attaches $user_id mahal ? bl query 'i' -> integer
+// Load the user's stores, up to the three-store limit.
+$stmt = $conn->prepare('SELECT StoreID, StoreName, PageID FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3');
+$stmt->bind_param('i', $user_id); //attaches $user_id mahal ? bl query 'i' -> integer
 $stmt->execute();
-$shops = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); // return associative array
+$shops = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
-// eza el user kabas 3ala Save aw Delete
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
+// Handle store creation, editing, and deletion. -WEEK 3-
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'];
-    $store_id = $_POST['store_id']; // "new" eza store jdid, gher heik el ID taba3o
+    $store_id = $_POST['store_id'];
 
-    // ---- Delete ----
-    if ($action == 'delete') {
-        // mnshel bas eza el store taba3 el user (ma bye2dar yshil store 7ada gheru)
-        $stmt = $db->prepare("DELETE FROM shops WHERE StoreID = ? AND OwnerID = ?");
-        $stmt->bind_param("ii", $store_id, $user_id); //attaches $store_id, $user_id mahal ? bl query 'i' -> integer
+    if ($action === 'delete') {
+        // The owner check prevents deleting another user's store.
+        $stmt = $conn->prepare('DELETE FROM shops WHERE StoreID = ? AND OwnerID = ?');
+        $stmt->bind_param('ii', $store_id, $user_id);  //attaches $store_id, $user_id mahal ? bl query 'ii' -> integer
         $stmt->execute();
 
-        header("Location: dashboard.php");
+        header('Location: dashboard.php');
         exit;
     }
 
-    // ---- Create aw Edit ----
     $name = trim($_POST['shop_name']);
     $slug = strtolower(trim($_POST['menu_link']));
 
-    // el link bye2dar ykoon fi bas a7ruf w ar2am w dashes
+    // Menu links can contain lowercase letters, numbers, and dashes.
     if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
-        $error = "Menu link can only have letters, numbers and dashes.";
-    }
-    // el max 3 stores
-    else if ($store_id == 'new' && count($shops) >= 3) {
-        $error = "You can only have 3 stores.";
+        $error = 'Menu link can only have letters, numbers and dashes.';
+    } elseif ($store_id === 'new' && count($shops) >= 3) {
+        $error = 'You can only have 3 stores.';
     } else {
-
-        // mnshuf eza el link already mawjoud 3and store tene
-        // (StoreID != ? 3shan ma yn3add el store nafso taken lamma na3mel edit)
-        $check_id = ($store_id == 'new') ? 0 : $store_id;
-        $stmt = $db->prepare("SELECT StoreID FROM shops WHERE PageID = ? AND StoreID != ?");
-        $stmt->bind_param("si", $slug, $check_id); //attaches $slug, $check_id mahal ? bl query 's' -> string, 'i' -> integer
+        // Ignore the current store when checking whether its link is available.
+        $check_id = ($store_id === 'new') ? 0 : $store_id;
+        $stmt = $conn->prepare('SELECT StoreID FROM shops WHERE PageID = ? AND StoreID != ?');
+        $stmt->bind_param('si', $slug, $check_id); //attaches $slug, $check_id mahal ? bl query 's' -> string, 'i' -> integer
         $stmt->execute();
-        $taken = $stmt->get_result()->fetch_assoc(); // returns associative array
+        $taken = $stmt->get_result()->fetch_assoc();
 
         if ($taken) {
-            $error = "This menu link is already taken, try another one.";
-        } else if ($store_id == 'new') {
-
-            // store jdid
-            $stmt = $db->prepare("INSERT INTO shops (StoreName, PageID, OwnerID) VALUES (?, ?, ?)");
-            $stmt->bind_param("ssi", $name, $slug, $user_id); //attaches $name, $slug, $user_id mahal ? bl query 'ssi' -> string, string, integer
+            $error = 'This menu link is already taken, try another one.';
+        } elseif ($store_id === 'new') {
+            $stmt = $conn->prepare('INSERT INTO shops (StoreName, PageID, OwnerID) VALUES (?, ?, ?)');
+            $stmt->bind_param('ssi', $name, $slug, $user_id); //attaches $name, $slug, $user_id mahal ? bl query 'ssi' -> string, string, integer
 
             if ($stmt->execute()) {
-                header("Location: dashboard.php?store_id=" . $db->insert_id . "&saved=1");
+                header('Location: dashboard.php?store_id=' . $conn->insert_id . '&saved=1');
                 exit;
             } else {
-                // el db ma ra2et tsajjel el store, mnhki el sabab
-                $error = "Could not create the store: " . $db->error;
+                $error = 'Could not create the store: ' . $conn->error;
             }
         } else {
-
-            // edit lal store el mawjoud
-            $stmt = $db->prepare("UPDATE shops SET StoreName = ?, PageID = ? WHERE StoreID = ? AND OwnerID = ?");
-            $stmt->bind_param("ssii", $name, $slug, $store_id, $user_id); //attaches $name, $slug, $store_id, $user_id mahal ? bl query
+            $stmt = $conn->prepare('UPDATE shops SET StoreName = ?, PageID = ? WHERE StoreID = ? AND OwnerID = ?');
+            $stmt->bind_param('ssii', $name, $slug, $store_id, $user_id); //attaches $name, $slug, $store_id, $user_id mahal ? bl query
 
             if ($stmt->execute()) {
-                header("Location: dashboard.php?store_id=" . $store_id . "&saved=1");
+                header('Location: dashboard.php?store_id=' . $store_id . '&saved=1');
                 exit;
             } else {
-                $error = "Could not save the store: " . $db->error;
+                $error = 'Could not save the store: ' . $conn->error;
             }
         }
     }
 }
 
-// awel store by default (aw wala shi eza ma 3ando stores)
+// Select the first store by default.
 $selected = $shops[0] ?? null;
 
-// eza fi error mnrajje3 nafs el store illi ken 3am yshtaghel 3alayh
 $wanted = $_GET['store_id'] ?? '';
-if ($error != "") {
+if ($error !== '') {
     $wanted = $_POST['store_id'];
 }
 
-// ma fi create jdid eza 3ando 3 stores
-if ($wanted == 'new' && count($shops) < 3) {
+// A user can select only one of their own stores.
+if ($wanted === 'new' && count($shops) < 3) {
     $selected = null;
-} else if ($wanted != '') {
-    // mn3mel loop 3al stores taba3 el user bas, 3shan ma yfta7 store taba3 7ada tene
+} elseif ($wanted !== '') {
     foreach ($shops as $shop) {
         if ($shop['StoreID'] == $wanted) {
             $selected = $shop;
@@ -117,24 +106,20 @@ if ($wanted == 'new' && count($shops) < 3) {
     }
 }
 
-// el values elle bdna nbayno bl inputs
 $shop_name = $selected['StoreName'] ?? '';
 $menu_link = $selected['PageID'] ?? '';
 
-
-if ($error != "") {
+if ($error !== '') {
     $shop_name = $_POST['shop_name'];
     $menu_link = $_POST['menu_link'];
 }
 
-// save el store bl session 3ashen el items page
 if ($selected) {
     $_SESSION['store_id'] = $selected['StoreID'];
 }
 
-// link el menu w link el QR (bas mnbaddel el data bl api link)
-$menu_url = "https://localhost/webpr/menu.php?link=" . $menu_link;
-$qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . urlencode($menu_url) . "&download=1";
+$menu_url = 'https://localhost/webproject/menu.php?link=' . $menu_link;
+$qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($menu_url) . '&download=1';
 ?>
 
 <!DOCTYPE html>
@@ -165,7 +150,7 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . url
 
             <div class="nav-links">
                 <a class="nav-link active" href="home.php">Home</a>
-                <a class="nav-link" href="items.html">Items</a>
+                <a class="nav-link" href="items.php">Items</a>
             </div>
 
             <div class="nav-actions">
@@ -180,17 +165,15 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . url
             <div class="qr-form">
                 <h2>Manage your QR code</h2>
 
-                <!-- el error (bi bayen bas eza fi meshkle) -->
-                <?php if ($error != ""): ?>
+                <?php if ($error !== ''): ?>
                     <p style="color: red;"><?= htmlspecialchars($error) ?></p>
                 <?php endif; ?>
 
-                <!-- shows "saved" ba3d ma n3ml save store (bas eza fi saved bl link) -->
                 <?php if (isset($_GET['saved'])): ?>
                     <p style="color: green;">Store saved.</p>
                 <?php endif; ?>
 
-                <!-- Choose store: form bel GET, lamma tghayyer el store bte3mel submit -->
+                <!-- Changing the selection reloads the page with the chosen store. -->
                 <form method="get" action="dashboard.php">
                     <label for="store-select">Choose a store</label>
                     <select id="store-select" name="store_id" onchange="this.form.submit()">
@@ -200,14 +183,12 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . url
                             </option>
                         <?php endforeach; ?>
 
-                        <!-- bayen bas lamma el user 3am ye3mel store jdid -->
                         <?php if (!$selected): ?>
                             <option value="new" selected>New store</option>
                         <?php endif; ?>
                     </select>
                 </form>
 
-                <!-- zer el store jdid (bayen bas eza a2al men 3 stores) -->
                 <?php if (count($shops) < 3): ?>
                     <a class="button button-small new-store" href="dashboard.php?store_id=new">+ New store</a>
                 <?php else: ?>
@@ -217,7 +198,6 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . url
                 <!-- Create / Edit / Delete form -->
                 <form method="post" action="dashboard.php">
 
-                    <!-- ID el store (aw "new" eza store jdid) -->
                     <input type="hidden" name="store_id" value="<?= $selected ? $selected['StoreID'] : 'new' ?>">
 
                     <label for="shop-name">Store name</label>
@@ -233,7 +213,6 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . url
 
                     <button type="submit" name="action" value="save" class="button button-small">Save</button>
 
-                    <!-- el Delete bi bayen bas eza el store mawjoud -->
                     <?php if ($selected): ?>
                         <button type="submit" name="action" value="delete" class="button button-small button-delete"
                             onclick="return confirm('Delete this store?')">
@@ -242,7 +221,6 @@ $qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . url
                 </form>
             </div>
 
-            <!-- el QR bayen bas eza fi store msayav -->
             <?php if ($selected): ?>
                 <div class="qr-preview">
                     <img src="<?= $qr_url ?>" alt="Menu QR code" class="qr-image">

@@ -1,8 +1,6 @@
 :root {
-  --navy: #26384a;
+  --navy: #213d5a;
   /* main brand color: headings, logo, nav */
-  --navy-deep: #172638;
-  /* darker navy for deep backgrounds */
   --orange: #ff6500;
   /* accent color: buttons, highlights, links */
   --orange-soft: #fff0e7;
@@ -318,6 +316,7 @@ h1 span,
   /* Prevents tall images from overflowing the hero container */
   object-fit: contain;
   /* Guarantees the entire image fits without cropping or distortion */
+  margin: 0 auto;
 }
 
 .visual-glow {
@@ -394,6 +393,18 @@ h1 span,
   background: #fafbfc;
 }
 
+.stores-page {
+  background: var(--surface);
+}
+
+.stores-page main {
+  padding: 32px 0 100px;
+}
+
+.stores-page .compact-login {
+  display: none;
+}
+
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -401,17 +412,38 @@ h1 span,
   margin-bottom: 35px;
 }
 
+.section-heading h1,
 .section-heading h2,
 .contact-copy h2 {
   margin: 12px 0 0;
   font-size: clamp(34px, 4vw, 46px);
   line-height: 1.12;
   letter-spacing: -2px;
+  font-weight: 700;
   color: var(--navy);
 }
 
 .section-heading h2 span {
   color: var(--orange);
+}
+
+.stores-page .section-heading {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.store-search {
+  width: 220px;
+  max-width: 100%;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.store-search:focus {
+  border-color: var(--orange);
+  outline: 1px solid var(--orange);
 }
 
 .restaurant-grid {
@@ -443,52 +475,28 @@ h1 span,
 }
 
 .restaurant-info {
-  padding: 19px 19px 20px;
-}
-
-.restaurant-meta {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  padding: 16px 20px;
 }
 
 .restaurant-info h3 {
   margin: 0;
   font-size: 17px;
   color: var(--navy);
-}
-
-.rating {
-  color: #d98a22;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.restaurant-info p {
-  color: #8995a1;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 9px 0 17px;
-}
-
-.card-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid #f0f2f4;
-  padding-top: 13px;
-}
-
-.cuisine {
-  color: #8995a1;
-  font-size: 11px;
+  overflow-wrap: anywhere;
 }
 
 .view-menu {
+  margin-left: auto;
   color: var(--orange);
   font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
+}
+
+.restaurant-empty {
+  color: var(--muted);
 }
 
 .mobile-link {
@@ -790,15 +798,6 @@ h1 span,
   align-items: center;
 }
 
-.auth-label-row a {
-  color: var(--orange);
-  font-weight: 700;
-}
-
-.auth-label-row a:hover {
-  text-decoration: underline;
-}
-
 .auth-form .button {
   width: 100%;
   margin-top: 6px;
@@ -889,10 +888,6 @@ h1 span,
     display: flex;
   }
 
-  .nav-links .button {
-    align-self: flex-start;
-  }
-
   .nav-actions {
     gap: 4px;
   }
@@ -934,13 +929,6 @@ h1 span,
     right: 0;
   }
 
-  .benefits-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding-left: 10%;
-  }
-
   .section {
     padding: 70px 0;
   }
@@ -949,6 +937,7 @@ h1 span,
     align-items: flex-start;
   }
 
+  .section-heading h1,
   .section-heading h2 {
     font-size: 36px;
   }
@@ -1020,19 +1009,23 @@ h1 span,
   }
 }
 
-.hero-visual > img {
-  display: block;
-  width: 100%;
-  max-width: 540px;
-  max-height: 500px;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto;
-}
-
 @media (max-width: 700px) {
   .hero-visual > img {
     max-width: 420px;
     max-height: 400px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stores-page .nav-actions .nav-link {
+    display: none;
+  }
+
+  .stores-page .compact-login {
+    display: block;
+  }
+
+  .stores-page .menu-toggle span {
+    margin-inline: 0;
   }
 }

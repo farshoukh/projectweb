@@ -1,13 +1,9 @@
 <?php
+require 'db.php';
 
-include 'db.php'; //mnaamel connect aal db
-
-$sql = "SELECT *
-FROM shops
-ORDER BY StoreID ASC
-LIMIT 3;";
-$result = mysqli_query($db, $sql) or die(mysqli_error($db));
-$shops = mysqli_fetch_assoc($result); // returns data as an ASSOCIATIVE array
+$sql = 'SELECT StoreName, PageID FROM shops ORDER BY StoreID ASC LIMIT 3';
+$result = $conn->query($sql);
+$shops = $result->fetch_all(MYSQLI_ASSOC);
 ?>
 
 
@@ -122,23 +118,15 @@ $shops = mysqli_fetch_assoc($result); // returns data as an ASSOCIATIVE array
                         <h2>Popular <span>restaurants</span></h2>
                     </div>
 
-                    <a class="text-button desktop-link" href="#menus">
+                    <a class="text-button desktop-link" href="stores.php">
                         Explore all menus <span>→</span>
                     </a>
                 </div>
 
-                <!-- Restaurant cards grid fetched 3 shops -->
-                <div class="restaurant-grid" id="restaurant-grid">
-                    <?php foreach ($shops as $shop) { ?>
-                        <div class="restaurant-card">
-                            <img src="assets/restaurant.jpg" alt="Restaurant" />
-                            <h3><?php echo $shop['StoreName']; ?></h3>
-                        </div>
-                    <?php } ?>
-                </div>
+                <?php include 'includes/restaurant-grid.php'; ?>
 
                 <!-- Link shown on mobile screens -->
-                <a class="text-button mobile-link" href="#menus">
+                <a class="text-button mobile-link" href="stores.php">
                     Explore all menus <span>→</span>
                 </a>
             </div>
@@ -219,7 +207,7 @@ $shops = mysqli_fetch_assoc($result); // returns data as an ASSOCIATIVE array
     </main>
 
     <!-- Footer -->
-    <?php include("includes/footer.php"); ?>
+    <?php include 'includes/footer.php'; ?>
 
 
     <script src="script.js"></script>
