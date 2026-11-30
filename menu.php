@@ -69,7 +69,7 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         <!-- Show each category and its menu items. -->
         <?php foreach ($categories as $category) { ?>
             <?php
-            $stmt = $conn->prepare('SELECT ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC');
+            $stmt = $conn->prepare('SELECT ItemName, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC');
             $stmt->bind_param('i', $category['CategoryID']);
             $stmt->execute();
             $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -87,7 +87,6 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                             <?php } ?>
                             <div class="item-info">
                                 <h3><?php echo htmlspecialchars($item['ItemName']); ?></h3>
-                                <p><?php echo htmlspecialchars($item['Description']); ?></p>
                             </div>
                             <span class="item-price">$<?php echo number_format($item['Price'], 2); ?></span>
                         </div>
