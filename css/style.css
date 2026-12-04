@@ -7,7 +7,7 @@
   /* very light orange: icon backgrounds, focus glow */
   --ink: #1e2b39;
   /* default body text color */
-  --muted: #718091;
+  --muted: #516477;
   /* grey-blue for secondary / description text */
   --paper: #ffffff;
   /* page background (white) */
@@ -268,7 +268,7 @@ h1 span,
   align-items: center;
   gap: 10px;
   margin-top: 38px;
-  color: #83909d;
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -432,6 +432,18 @@ h1 span,
   gap: 16px;
 }
 
+.store-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.store-search-form label {
+  width: 100%;
+  font-weight: 600;
+}
+
 .store-search {
   width: 220px;
   max-width: 100%;
@@ -444,6 +456,11 @@ h1 span,
 .store-search:focus {
   border-color: var(--orange);
   outline: 1px solid var(--orange);
+}
+
+.store-search-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .restaurant-grid {
@@ -660,7 +677,7 @@ h1 span,
 
 .form-notice {
   margin: 13px 0 0;
-  color: #9aa4ad;
+  color: var(--muted);
   font-size: 10px;
 }
 

@@ -1,48 +1,39 @@
 <?php
 session_start();
-require 'db.php';
 
-// Let each query report its own result.
-mysqli_report(MYSQLI_REPORT_OFF);
-
-// Only signed-in users can manage menu items.
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+if (!isset($_SESSION['loggedin'], $_SESSION['user_id']) || $_SESSION['loggedin'] !== true) {
     header('Location: login.html');
     exit;
 }
 
-$email = $_SESSION['email'];
+require 'db.php';
 
-// Find the signed-in user's ID.
-$stmt = $conn->prepare("SELECT UserID FROM users WHERE Email = ?");
-$stmt->bind_param("s", $email);
+$user_id = $_SESSION['user_id'];
+$stmt = $conn->prepare('SELECT UserID FROM users WHERE UserID = ?');
+$stmt->bind_param('i', $user_id);
 $stmt->execute();
-$user = $stmt->get_result()->fetch_assoc();
-$user_id = $user['UserID'];
+if (!$stmt->get_result()->fetch_assoc()) {
+    header('Location: logout.php');
+    exit;
+}
 
-// Load the user's stores, up to the three-store limit.
-$stmt = $conn->prepare("SELECT StoreID, StoreName, PageID FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3");
-$stmt->bind_param("i", $user_id);
+// Load the signed-in user's stores.
+$stmt = $conn->prepare('SELECT StoreID, StoreName FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3');
+$stmt->bind_param('i', $user_id);
 $stmt->execute();
 $shops = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
-// Use the first store by default, or select a store requested in the URL.
-$store_id = 0;
-if (count($shops) > 0) {
-    $store_id = $shops[0]['StoreID'];
-}
-if (isset($_GET['store'])) {
-    $wanted = (int) $_GET['store'];
-    foreach ($shops as $shop) {
-        if ($shop['StoreID'] == $wanted) {
-            $store_id = $wanted;
-        }
+// Use the first store by default, or select one of the user's other stores.
+$store_id = (int) ($shops[0]['StoreID'] ?? 0);
+$wanted = filter_input(INPUT_GET, 'store', FILTER_VALIDATE_INT);
+foreach ($shops as $shop) {
+    if ((int) $shop['StoreID'] === $wanted) {
+        $store_id = $wanted;
     }
 }
 
-// Load the selected store's categories.
-$stmt = $conn->prepare("SELECT CategoryID, CategoryName FROM categories WHERE StoreID = ? ORDER BY CategoryID ASC");
-$stmt->bind_param("i", $store_id);
+$stmt = $conn->prepare('SELECT CategoryID, CategoryName FROM categories WHERE StoreID = ? ORDER BY CategoryID ASC');
+$stmt->bind_param('i', $store_id);
 $stmt->execute();
 $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 ?>
@@ -86,119 +77,100 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     </header>
 
     <main class="dashboard">
-        <section id="items" class="items-section">
+        <section class="items-section">
             <div class="items-top">
-                <h2>Menu items</h2>
-                <input type="text" placeholder="Search items" />
+                <h1>Menu items</h1>
+                <?php if ($store_id): ?>
+                    <form class="item-search">
+                        <label for="item-search">Search items</label>
+                        <input type="search" id="item-search" name="q" maxlength="150" disabled>
+                        <button type="button" class="button button-small" disabled>Search</button>
+                    </form>
+                <?php endif; ?>
             </div>
 
-            <!-- Choose which store's menu to display. -->
             <div class="store-selector">
-                <?php foreach ($shops as $shop) { ?>
-                    <a class="store-link <?php if ($shop['StoreID'] == $store_id) {
-                        echo 'active';
-                    } ?>" href="?store=<?php echo $shop['StoreID']; ?>">
-                        <?php echo htmlspecialchars($shop['StoreName']); ?>
+                <?php foreach ($shops as $shop): ?>
+                    <a class="store-link <?= $shop['StoreID'] == $store_id ? 'active' : '' ?>"
+                        href="items.php?store=<?= $shop['StoreID'] ?>">
+                        <?= htmlspecialchars($shop['StoreName']) ?>
                     </a>
-                <?php } ?>
+                <?php endforeach; ?>
             </div>
 
-            <?php if (count($shops) == 0) { ?>
+            <?php if (!$store_id): ?>
                 <p>You don't have any stores yet.</p>
-            <?php } ?>
+            <?php else: ?>
+                <form class="add-category-form">
+                    <label>New category <input type="text" name="category_name" maxlength="100" disabled></label>
+                    <button type="button" class="button button-small" disabled>Add category</button>
+                </form>
+                <?php if ($categories === []): ?>
+                    <p>This store has no categories yet.</p>
+                <?php endif; ?>
+            <?php endif; ?>
 
-            <!-- Category form preview. -->
-            <form class="add-category-form">
-                <input type="text" placeholder="New category name" />
-                <button type="submit" class="button button-small">
-                    Add category
-                </button>
-            </form>
-
-            <!-- Categories and their items. -->
             <div class="categories">
-
-                <?php foreach ($categories as $category) { ?>
+                <?php foreach ($categories as $category): ?>
                     <?php
-                    // Load the category's items.
-                    $stmt = $conn->prepare("SELECT ItemID, ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC");
-                    $stmt->bind_param("i", $category['CategoryID']);
+                    $sql = 'SELECT ItemName, Description, Price, ImageURL FROM menu_items
+                            WHERE CategoryID = ? ORDER BY ItemID ASC';
+                    $stmt = $conn->prepare($sql);
+                    $stmt->bind_param('i', $category['CategoryID']);
                     $stmt->execute();
                     $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                     ?>
 
-                    <div class="category-card">
+                    <section class="category-card">
                         <div class="category-header">
-                            <h3><?php echo htmlspecialchars($category['CategoryName']); ?></h3>
-                            <div class="icon-buttons">
-                                <!-- Edit category. -->
-                                <button type="button" class="icon-button">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path d="M12 20h9"></path>
-                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                                    </svg>
-                                </button>
-                                <!-- Delete category. -->
-                                <button type="button" class="icon-button delete-button">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <polyline points="3 6 5 6 21 6"></polyline>
-                                        <path d="M19 6l-1 14H6L5 6"></path>
-                                        <path d="M10 11v6M14 11v6"></path>
-                                        <path d="M9 6V4h6v2"></path>
-                                    </svg>
-                                </button>
-                            </div>
+                            <h2><?= htmlspecialchars($category['CategoryName']) ?></h2>
                         </div>
 
-                        <?php foreach ($items as $item) { ?>
+                        <details class="category-edit">
+                            <summary>Edit category</summary>
+                            <form class="add-item-form">
+                                <label>Category name <input type="text" name="category_name" maxlength="100" disabled
+                                        value="<?= htmlspecialchars($category['CategoryName']) ?>"></label>
+                                <button type="button" class="button button-small" disabled>Save</button>
+                                <button type="button" class="button button-small button-delete" disabled>Delete</button>
+                            </form>
+                        </details>
+
+                        <?php foreach ($items as $item): ?>
                             <div class="item">
-                                <?php if ($item['ImageURL'] != "") { ?>
-                                    <img src="<?php echo htmlspecialchars($item['ImageURL']); ?>"
-                                        alt="<?php echo htmlspecialchars($item['ItemName']); ?>" class="item-image" />
-                                <?php } ?>
+                                <?php if (!empty($item['ImageURL'])): ?>
+                                    <img src="<?= htmlspecialchars($item['ImageURL']) ?>"
+                                        alt="<?= htmlspecialchars($item['ItemName']) ?>" class="item-image">
+                                <?php endif; ?>
                                 <div class="item-info">
-                                    <h4><?php echo htmlspecialchars($item['ItemName']); ?></h4>
-                                    <p><?php echo htmlspecialchars($item['Description']); ?></p>
+                                    <h3><?= htmlspecialchars($item['ItemName']) ?></h3>
+                                    <p><?= htmlspecialchars($item['Description'] ?? '') ?></p>
                                 </div>
-                                <span class="item-price">$<?php echo $item['Price']; ?></span>
-                                <div class="icon-buttons">
-                                    <!-- Edit item. -->
-                                    <button type="button" class="icon-button">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2">
-                                            <path d="M12 20h9"></path>
-                                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                                        </svg>
-                                    </button>
-                                    <!-- Delete item. -->
-                                    <button type="button" class="icon-button delete-button">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2">
-                                            <polyline points="3 6 5 6 21 6"></polyline>
-                                            <path d="M19 6l-1 14H6L5 6"></path>
-                                            <path d="M10 11v6M14 11v6"></path>
-                                            <path d="M9 6V4h6v2"></path>
-                                        </svg>
-                                    </button>
-                                </div>
+                                <span class="item-price">$<?= $item['Price'] ?></span>
+                                <details class="item-edit">
+                                    <summary>Edit item</summary>
+                                    <form class="add-item-form">
+                                        <label>Item name <input type="text" name="item_name" maxlength="150" disabled
+                                                value="<?= htmlspecialchars($item['ItemName']) ?>"></label>
+                                        <label>Price <input type="number" name="price" min="0" max="99999999.99"
+                                                step="0.01" disabled value="<?= $item['Price'] ?>"></label>
+                                        <label>Description <input type="text" name="description" maxlength="1000" disabled
+                                                value="<?= htmlspecialchars($item['Description'] ?? '') ?>"></label>
+                                        <button type="button" class="button button-small" disabled>Save</button>
+                                        <button type="button" class="button button-small button-delete" disabled>Delete</button>
+                                    </form>
+                                </details>
                             </div>
-                        <?php } ?>
+                        <?php endforeach; ?>
 
-                        <!-- Item form preview. -->
                         <form class="add-item-form">
-                            <input type="text" placeholder="Item name" />
-                            <input type="number" placeholder="Price" />
-                            <input type="text" placeholder="Description" />
-                            <input type="file" />
-                            <button type="submit" class="button button-small">
-                                Add item
-                            </button>
+                            <label>Item name <input type="text" name="item_name" maxlength="150" disabled></label>
+                            <label>Price <input type="number" name="price" min="0" max="99999999.99" step="0.01" disabled></label>
+                            <label>Description <input type="text" name="description" maxlength="1000" disabled></label>
+                            <button type="button" class="button button-small" disabled>Add item</button>
                         </form>
-                    </div>
-                <?php } ?>
-
+                    </section>
+                <?php endforeach; ?>
             </div>
         </section>
     </main>

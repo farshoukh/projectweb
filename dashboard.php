@@ -8,21 +8,25 @@ require 'db.php';
 mysqli_report(MYSQLI_REPORT_OFF);
 
 // mnshuf eza el user 3amel login
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+if (!isset($_SESSION['loggedin'], $_SESSION['user_id']) || $_SESSION['loggedin'] !== true) {
     // eza la , 7awlo 3al login page
     header('Location: login.html');
     exit;
 }
-// mnjeeb el user email mnl session variables
-$email = $_SESSION['email'];
+$user_id = $_SESSION['user_id'];
 $error = '';
+$_SESSION['store_token'] ??= bin2hex(random_bytes(32));
 
-// Find the signed-in user's ID mn l email te3o
-$stmt = $conn->prepare('SELECT UserID FROM users WHERE Email = ?'); // prepare statements to prevent SQL injection and lets us bind parameters '?' to the query
-$stmt->bind_param('s', $email); //attaches $email mahal ? bl query 's' -> string
+// A user's ID stays the same if the superadmin edits their email.
+$stmt = $conn->prepare('SELECT IsSuperAdmin FROM users WHERE UserID = ?');
+$stmt->bind_param('i', $user_id);
 $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
-$user_id = $user['UserID'];
+
+if (!$user) {
+    header('Location: logout.php');
+    exit;
+}
 
 // Load the user's stores, up to the three-store limit.
 $stmt = $conn->prepare('SELECT StoreID, StoreName, PageID FROM shops WHERE OwnerID = ? ORDER BY StoreID ASC LIMIT 3');
@@ -32,8 +36,18 @@ $shops = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
 // Handle store creation, editing, and deletion. -WEEK 3-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_POST['action'];
-    $store_id = $_POST['store_id'];
+    $token = (string) filter_input(INPUT_POST, 'token');
+    if (!hash_equals($_SESSION['store_token'], $token)) {
+        http_response_code(403);
+        exit('Please reopen the dashboard and try again.');
+    }
+
+    $action = filter_input(INPUT_POST, 'action');
+    $store_id = (string) filter_input(INPUT_POST, 'store_id');
+    if (($action !== 'save' && $action !== 'delete') || ($store_id !== 'new' && !ctype_digit($store_id))) {
+        http_response_code(400);
+        exit('Invalid store action.');
+    }
 
     if ($action === 'delete') {
         // The owner check prevents deleting another user's store.
@@ -45,12 +59,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $name = trim($_POST['shop_name']);
-    $slug = strtolower(trim($_POST['menu_link']));
+    $name = trim((string) filter_input(INPUT_POST, 'shop_name'));
+    $slug = strtolower(trim((string) filter_input(INPUT_POST, 'menu_link')));
 
     // Menu links can contain lowercase letters, numbers, and dashes.
-    if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
-        $error = 'Menu link can only have letters, numbers and dashes.';
+    if ($name === '' || mb_strlen($name) > 150) {
+        $error = 'Enter a store name of up to 150 characters.';
+    } elseif (!preg_match('/^[a-z0-9-]{1,32}$/', $slug)) {
+        $error = 'Use up to 32 letters, numbers and dashes for the menu link.';
     } elseif ($store_id === 'new' && count($shops) >= 3) {
         $error = 'You can only have 3 stores.';
     } else {
@@ -71,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: dashboard.php?store_id=' . $conn->insert_id . '&saved=1');
                 exit;
             } else {
-                $error = 'Could not create the store: ' . $conn->error;
+                $error = 'Could not create the store.';
             }
         } else {
             $stmt = $conn->prepare('UPDATE shops SET StoreName = ?, PageID = ? WHERE StoreID = ? AND OwnerID = ?');
@@ -81,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: dashboard.php?store_id=' . $store_id . '&saved=1');
                 exit;
             } else {
-                $error = 'Could not save the store: ' . $conn->error;
+                $error = 'Could not save the store.';
             }
         }
     }
@@ -90,9 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Select the first store by default.
 $selected = $shops[0] ?? null;
 
-$wanted = $_GET['store_id'] ?? '';
+$wanted = (string) filter_input(INPUT_GET, 'store_id');
 if ($error !== '') {
-    $wanted = $_POST['store_id'];
+    $wanted = $store_id;
 }
 
 // A user can select only one of their own stores.
@@ -110,16 +126,16 @@ $shop_name = $selected['StoreName'] ?? '';
 $menu_link = $selected['PageID'] ?? '';
 
 if ($error !== '') {
-    $shop_name = $_POST['shop_name'];
-    $menu_link = $_POST['menu_link'];
+    $shop_name = $name;
+    $menu_link = $slug;
 }
 
 if ($selected) {
     $_SESSION['store_id'] = $selected['StoreID'];
 }
 
-$menu_url = 'https://localhost/webproject/menu.php?link=' . $menu_link;
-$qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($menu_url) . '&download=1';
+$menu_url = 'https://localhost' . dirname($_SERVER['SCRIPT_NAME']) . '/menu.php?link=' . urlencode($menu_link);
+$qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($menu_url);
 ?>
 
 <!DOCTYPE html>
@@ -151,6 +167,9 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
             <div class="nav-links">
                 <a class="nav-link active" href="home.php">Home</a>
                 <a class="nav-link" href="items.php">Items</a>
+                <?php if ((int) $user['IsSuperAdmin'] === 1): ?>
+                    <a class="nav-link" href="superadmin.php">Superadmin</a>
+                <?php endif; ?>
             </div>
 
             <div class="nav-actions">
@@ -166,11 +185,11 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
                 <h2>Manage your QR code</h2>
 
                 <?php if ($error !== ''): ?>
-                    <p style="color: red;"><?= htmlspecialchars($error) ?></p>
+                    <p class="form-error"><?= htmlspecialchars($error) ?></p>
                 <?php endif; ?>
 
                 <?php if (isset($_GET['saved'])): ?>
-                    <p style="color: green;">Store saved.</p>
+                    <p class="form-success">Store saved.</p>
                 <?php endif; ?>
 
                 <!-- Changing the selection reloads the page with the chosen store. -->
@@ -198,17 +217,19 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
                 <!-- Create / Edit / Delete form -->
                 <form method="post" action="dashboard.php">
 
+                    <input type="hidden" name="token" value="<?= $_SESSION['store_token'] ?>">
                     <input type="hidden" name="store_id" value="<?= $selected ? $selected['StoreID'] : 'new' ?>">
 
                     <label for="shop-name">Store name</label>
                     <input type="text" id="shop-name" name="shop_name" placeholder="Enter your store name"
-                        value="<?= htmlspecialchars($shop_name) ?>" required>
+                        value="<?= htmlspecialchars($shop_name) ?>" maxlength="150" required>
 
                     <label for="menu-link">Menu link</label>
                     <div class="link-row">
-                        <span class="link-prefix">localhost/webpr/menu.php?link=</span>
+                        <span class="link-prefix">menu.php?link=</span>
                         <input type="text" id="menu-link" name="menu_link" placeholder="your-menu"
-                            value="<?= htmlspecialchars($menu_link) ?>" required>
+                            value="<?= htmlspecialchars($menu_link) ?>" maxlength="32" pattern="[a-zA-Z0-9\-]+"
+                            required>
                     </div>
 
                     <button type="submit" name="action" value="save" class="button button-small">Save</button>
@@ -223,9 +244,9 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
 
             <?php if ($selected): ?>
                 <div class="qr-preview">
-                    <img src="<?= $qr_url ?>" alt="Menu QR code" class="qr-image">
-                    <a class="button button-small" href="<?php echo htmlspecialchars($qr_url); ?>">Download</a>
-                    <a class="button button-small" href="<?= $menu_url ?>" target="_blank">Visit</a>
+                    <img src="<?= htmlspecialchars($qr_url) ?>" alt="Menu QR code" class="qr-image">
+                    <a class="button button-small" href="<?= htmlspecialchars($qr_url . '&download=1') ?>">Download</a>
+                    <a class="button button-small" href="<?= htmlspecialchars($menu_url) ?>">Visit</a>
                 </div>
             <?php endif; ?>
 

@@ -34,8 +34,7 @@ $shops = $conn->query($sql)->fetch_all(MYSQLI_ASSOC);
             <div class="nav-actions">
                 <a class="nav-link" href="login.html">Log In</a>
                 <a class="button button-small" href="signup.html">Sign Up</a>
-                <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
-                    aria-controls="main-navigation">
+                <button class="menu-toggle" type="button">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -50,7 +49,7 @@ $shops = $conn->query($sql)->fetch_all(MYSQLI_ASSOC);
                 <h1>All <span>restaurants</span></h1>
             </div>
 
-            <input class="store-search" type="text" placeholder="Search stores" aria-label="Search stores" />
+            <input class="store-search" type="text" placeholder="Search stores" />
         </div>
 
         <?php include 'includes/restaurant-grid.php'; ?>

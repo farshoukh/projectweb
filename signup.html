@@ -37,19 +37,20 @@
                 <!-- Full name field -->
                 <label>
                     Full Name
-                    <input type="text" name="name" placeholder="Enter your name" required>
+                    <input type="text" name="name" placeholder="Enter your name" maxlength="100" required>
                 </label>
 
                 <!-- Email field -->
                 <label>
                     Email Address
-                    <input type="email" name="email" placeholder="you@example.com" required>
+                    <input type="email" name="email" placeholder="you@example.com" maxlength="150" required>
                 </label>
 
                 <!-- Password field (minimum 8 characters) -->
                 <label>
                     Password
-                    <input type="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+                    <input type="password" name="password" placeholder="At least 8 characters"
+                        minlength="8" maxlength="72" required>
                 </label>
 
                 <!-- Submit button -->

@@ -72,7 +72,7 @@ $shops = $result->fetch_all(MYSQLI_ASSOC);
 
                     <!-- Hero buttons -->
                     <div class="hero-actions">
-                        <a class="button" href="#">Get started</a>
+                        <a class="button" href="signup.html">Get started</a>
                         <a class="text-button" href="#menus">
                             Explore restaurants <span>→</span>
                         </a>
@@ -141,7 +141,7 @@ $shops = $result->fetch_all(MYSQLI_ASSOC);
                     <h2>Make your menu<br />work smarter.</h2>
                 </div>
 
-                <a class="button button-light" href="#contact">Let's get started</a>
+                <a class="button button-light" href="signup.html">Let's get started</a>
 
                 <!-- Decorative background circle -->
                 <div class="cta-orbit"></div>

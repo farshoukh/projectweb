@@ -2,18 +2,29 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
 // Click the three horizontal lines: show or hide the links
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", isOpen);
+menuToggle?.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 });
 
 // Click a link: close the menu
 document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
+
+const adminSidebar = document.querySelector(".admin-sidebar");
+const adminMenuToggle = adminSidebar?.querySelector(".admin-menu-toggle");
+
+if (adminMenuToggle) {
+  adminSidebar.classList.add("admin-menu-closed");
+  adminMenuToggle.hidden = false;
+
+  adminMenuToggle.addEventListener("click", function () {
+    const closed = adminSidebar.classList.toggle("admin-menu-closed");
+    adminMenuToggle.title = closed ? "Open navigation" : "Close navigation";
+  });
+}
 
 const contactForm = document.getElementById("contact-form");
 const formNotice = document.getElementById("form-notice");

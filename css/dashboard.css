@@ -6,7 +6,7 @@
   --accent-light: #fff0ea;
   --border: #e9edf1;
   --text: #26384a;
-  --gray: #718091;
+  --gray: #516477;
   --paper: #ffffff;
 }
 
@@ -110,6 +110,19 @@ p {
 
 /* ---------- QR page ---------- */
 
+.form-error,
+.form-success {
+  margin-bottom: 15px;
+}
+
+.form-error {
+  color: #cb2020;
+}
+
+.form-success {
+  color: #18643c;
+}
+
 .qr-section {
   display: flex;
   justify-content: space-between;
@@ -181,7 +194,7 @@ p {
 /* Store limit message. */
 .store-limit {
   margin-bottom: 15px;
-  color: #d9534f;
+  color: #cb2020;
   font-size: 13px;
   font-style: italic;
 }
@@ -215,10 +228,10 @@ p {
 }
 
 /* Delete: white button with a red border, so it does not fight with Save */
-.qr-form button.button-delete {
+.button.button-delete {
   background-color: white;
-  color: #d9534f;
-  border: 1px solid #d9534f;
+  color: #cb2020;
+  border: 1px solid #cb2020;
 }
 
 /* QR code on the right */
@@ -246,35 +259,63 @@ p {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
-.items-top input {
+.items-top h1 {
+  margin: 0;
+}
+
+.item-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-search label {
+  width: 100%;
+  font-weight: 600;
+}
+
+.item-search input[type="search"] {
   padding: 10px;
   width: 220px;
+  max-width: 100%;
   border: 1px solid #ccc;
   border-radius: 8px;
   font-family: inherit;
 }
 
+.items-section button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 /* Add category form */
 .add-category-form {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 10px;
   margin-bottom: 25px;
   justify-content: flex-end;
 }
 
 .add-category-form input {
+  display: block;
   width: 300px;
   max-width: 100%;
+  margin-top: 5px;
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 8px;
   font-family: inherit;
 }
 
-.items-top input:focus,
+.item-search input:focus,
 .add-category-form input:focus,
 .add-item-form input:focus {
   outline: none;
@@ -305,6 +346,11 @@ p {
   border-bottom: 1px solid var(--border);
 }
 
+.items-section .category-header h2 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
 /* One item row */
 .item {
   display: flex;
@@ -326,8 +372,11 @@ p {
 
 .item-info {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
+.items-section .item-info h3,
 .item-info h4 {
   margin-bottom: 5px;
 }
@@ -342,37 +391,48 @@ p {
   font-weight: 700;
 }
 
-/* Edit and delete icons */
-.icon-buttons {
-  display: flex;
-  gap: 5px;
+/* Expand the form when an item or category needs editing. */
+.category-edit {
+  margin: 0 20px 15px;
 }
 
-.icon-button {
-  padding: 5px;
-  background: none;
-  border: none;
-  color: var(--gray);
+.items-section .item {
+  flex-wrap: wrap;
+}
+
+.item-edit {
+  flex-basis: 100%;
+}
+
+.category-edit summary,
+.item-edit summary {
+  width: fit-content;
+  margin-bottom: 8px;
+  font-weight: 600;
   cursor: pointer;
-}
-
-.delete-button:hover {
-  color: red;
 }
 
 /* Item form inside each category. */
 .add-item-form {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   gap: 10px;
   padding: 15px 20px;
   background-color: #fafafa;
   border-top: 1px solid var(--border);
 }
 
+.add-category-form label,
+.add-item-form label {
+  max-width: 100%;
+}
+
 .add-item-form input[type="text"],
 .add-item-form input[type="number"] {
+  display: block;
+  max-width: 100%;
+  margin-top: 5px;
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -397,14 +457,465 @@ p {
 }
 
 .store-link:hover {
-  border-color: #ff6a00;
-  color: #ff6a00;
+  border-color: #ff6500;
+  color: #ff6500;
 }
 
 .store-link.active {
-  background-color: #ff6a00;
-  border-color: #ff6a00;
+  background-color: #ff6500;
+  border-color: #ff6500;
   color: white;
+}
+
+/* ---------- Superadmin page ---------- */
+
+.superadmin-page {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+.superadmin {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 42px 36px;
+  overflow-wrap: anywhere;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  height: 100vh;
+  padding: 28px 18px 20px;
+  overflow-y: auto;
+  background-color: #192638;
+  color: white;
+}
+
+.admin-sidebar-header {
+  margin-bottom: 20px;
+}
+
+.admin-brand {
+  margin: 0 10px;
+  color: white;
+}
+
+.admin-brand .brand-logo {
+  width: 38px;
+  height: 38px;
+  padding: 4px;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.admin-menu-toggle {
+  display: none;
+}
+
+.admin-sidebar-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.admin-sidebar-links,
+.admin-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #384558;
+}
+
+.admin-sidebar-link {
+  padding: 11px 14px;
+  border-radius: 8px;
+  color: #e3ebf5;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-sidebar-link:hover,
+.admin-sidebar-link:focus-visible {
+  background-color: #2b3a50;
+}
+
+.admin-sidebar-link.active {
+  background-color: #31394b;
+  color: white;
+}
+
+.admin-sidebar a:focus-visible,
+.admin-menu-toggle:focus-visible {
+  outline: 2px solid #ffb181;
+  outline-offset: 2px;
+}
+
+.admin-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.admin-path a {
+  color: var(--text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-heading h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+}
+
+.admin-count {
+  margin-top: 6px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.admin-heading .button:hover {
+  background-color: #863600;
+}
+
+.admin-table-panel {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 3px 10px rgba(25, 38, 56, 0.05);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.admin-table th {
+  background-color: #f8f9fc;
+  font-weight: 700;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:hover,
+.admin-table tbody tr:focus-within {
+  background-color: #fffaf7;
+}
+
+.admin-table .admin-table-action {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-cell-detail {
+  display: block;
+  margin-top: 4px;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.admin-table-label {
+  display: none;
+}
+
+.admin-table-link {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+.admin-action-link {
+  color: #171411;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-action-link:hover,
+.admin-action-link:focus-visible {
+  text-decoration: underline;
+}
+
+.admin-delete-link {
+  color: #cb2020;
+}
+
+.admin-edit-panel {
+  max-width: 580px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: white;
+}
+
+.admin-edit-panel .form-error:last-child {
+  margin-bottom: 0;
+}
+
+.admin-edit-form h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.admin-edit-form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.admin-edit-form label:first-of-type {
+  margin-top: 0;
+}
+
+.admin-edit-form input[type="text"],
+.admin-edit-form input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b8c1cc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.admin-confirm-delete {
+  background-color: #cb2020;
+}
+
+.admin-confirm-delete:hover {
+  background-color: #831d1d;
+}
+
+.admin-empty {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: white;
+}
+
+.admin-section-title {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.admin-menu {
+  gap: 16px;
+}
+
+.admin-menu .category-header {
+  margin-bottom: 0;
+  background-color: #fff7f1;
+}
+
+.admin-menu .item {
+  margin: 0;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 0;
+}
+
+.admin-menu .item + .item {
+  border-top: 1px solid var(--border);
+}
+
+.admin-menu .item-image {
+  width: 64px;
+  height: 52px;
+}
+
+.admin-menu .item-info {
+  min-width: 0;
+}
+
+.admin-menu .item-price {
+  color: #f37f31;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .superadmin-page {
+    display: block;
+  }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  .admin-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+  .admin-brand {
+    margin: 0;
+  }
+
+  .admin-menu-toggle:not([hidden]) {
+    display: block;
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: white;
+    cursor: pointer;
+  }
+
+  .admin-menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    margin: 5px;
+    border-radius: 3px;
+    background-color: currentColor;
+  }
+
+  .admin-menu-closed .admin-sidebar-content {
+    display: none;
+  }
+
+  .admin-sidebar-content {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #384558;
+  }
+
+  .admin-sidebar-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .admin-sidebar-link {
+    padding: 8px 10px;
+  }
+
+  .superadmin {
+    padding: 24px 16px;
+  }
+
+  .admin-heading {
+    margin-bottom: 18px;
+  }
+
+  .admin-heading h1 {
+    font-size: 27px;
+  }
+
+  .admin-table,
+  .admin-table tbody {
+    display: block;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 16px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .admin-table .admin-table-meta {
+    max-width: 110px;
+    text-align: right;
+  }
+
+  .admin-table-label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .admin-table .admin-table-action {
+    grid-column: 1 / -1;
+    width: auto;
+    white-space: normal;
+  }
+
+  .admin-row-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .admin-row-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: #f4f6f9;
+  }
+
+  .admin-row-actions .admin-delete-link {
+    background-color: #fff1f1;
+  }
 }
 
 /* ---------- Small screens ---------- */

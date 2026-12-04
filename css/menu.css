@@ -4,7 +4,7 @@
   --accent-light: #fff0ea;
   --border: #e9edf1;
   --text: #26384a;
-  --gray: #718091;
+  --gray: #516477;
 }
 
 * {
@@ -30,6 +30,7 @@ p {
   max-width: 600px;
   margin: 0 auto;
   padding: 20px;
+  overflow-wrap: anywhere;
 }
 
 .store-name {
@@ -75,6 +76,8 @@ p {
 
 .item-info {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .item-info h3 {

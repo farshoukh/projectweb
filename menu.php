@@ -5,7 +5,7 @@ require 'db.php';
 mysqli_report(MYSQLI_REPORT_OFF);
 
 // Read the menu link from the URL.
-$link = $_GET['link'] ?? '';
+$link = (string) filter_input(INPUT_GET, 'link');
 
 // Find the store associated with this link.
 $stmt = $conn->prepare('SELECT StoreID, StoreName FROM shops WHERE PageID = ?');
@@ -62,31 +62,30 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
         <h1 class="store-name"><?php echo htmlspecialchars($shop['StoreName'], ENT_QUOTES, 'UTF-8'); ?></h1>
 
-        <?php if (count($categories) === 0) { ?>
-            <p class="empty">This menu is empty for now.</p>
-        <?php } ?>
-
         <!-- Show each category and its menu items. -->
+        <?php $has_items = false; ?>
         <?php foreach ($categories as $category) { ?>
             <?php
-            $stmt = $conn->prepare('SELECT ItemName, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC');
+            $stmt = $conn->prepare('SELECT ItemName, Description, Price, ImageURL FROM menu_items WHERE CategoryID = ? ORDER BY ItemID ASC');
             $stmt->bind_param('i', $category['CategoryID']);
             $stmt->execute();
             $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             ?>
 
             <?php if (count($items) > 0) { ?>
+                <?php $has_items = true; ?>
                 <section class="category">
                     <h2><?php echo htmlspecialchars($category['CategoryName'], ENT_QUOTES, 'UTF-8'); ?></h2>
 
                     <?php foreach ($items as $item) { ?>
                         <div class="item">
-                            <?php if ($item['ImageURL'] !== '') { ?>
+                            <?php if (!empty($item['ImageURL'])) { ?>
                                 <img src="<?php echo htmlspecialchars($item['ImageURL']); ?>"
                                     alt="<?php echo htmlspecialchars($item['ItemName']); ?>" class="item-image" />
                             <?php } ?>
                             <div class="item-info">
                                 <h3><?php echo htmlspecialchars($item['ItemName']); ?></h3>
+                                <p><?= htmlspecialchars($item['Description'] ?? '') ?></p>
                             </div>
                             <span class="item-price">$<?php echo number_format($item['Price'], 2); ?></span>
                         </div>
@@ -94,6 +93,10 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                 </section>
             <?php } ?>
         <?php } ?>
+
+        <?php if (!$has_items): ?>
+            <p class="empty">This menu is empty for now.</p>
+        <?php endif; ?>
 
     </main>
 </body>

@@ -1,11 +1,12 @@
-CREATE DATABASE qr2menu;
+CREATE DATABASE qr2menu DEFAULT CHARACTER SET utf8mb4;
 USE qr2menu;
 
 CREATE TABLE users (
     UserID INT AUTO_INCREMENT PRIMARY KEY,
     FullName VARCHAR(100) NOT NULL,
     Email VARCHAR(150) NOT NULL UNIQUE,
-    PasswordHash VARCHAR(255) NOT NULL
+    PasswordHash VARCHAR(255) NOT NULL,
+    IsSuperAdmin TINYINT(1) NOT NULL DEFAULT 0
 );
 
 CREATE TABLE shops (
@@ -38,18 +39,18 @@ CREATE TABLE menu_items (
     CHECK (Price >= 0)
 );
 
+-- Demo account for a local installation: admin@gmail.com / admin123
+INSERT INTO users (FullName, Email, PasswordHash, IsSuperAdmin) VALUES ('admin', 'admin@gmail.com', '$2y$10$OQooz5y3SK/SZrmZB3W8WOE6oZgqktJqzVG4Qg7.8LO0FBGHscQeS', '1');
+
 
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Olive & Thyme', 'olive-thyme');
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'The Daily Grind', 'daily-grind');
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Bun & Co.', 'bun-co');
-INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Downtown Branch', 'downtown-branch');
-INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Westside Market', 'westside-market');
-INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Northgate Plaza', 'northgate-plaza');
 
 
-INSERT INTO categories (StoreID, CategoryName) VALUES (4, 'Burgers');
-INSERT INTO categories (StoreID, CategoryName) VALUES (4, 'Drinks');
-INSERT INTO categories (StoreID, CategoryName) VALUES (4, 'Desserts');
+INSERT INTO categories (StoreID, CategoryName) VALUES (1, 'Burgers');
+INSERT INTO categories (StoreID, CategoryName) VALUES (1, 'Drinks');
+INSERT INTO categories (StoreID, CategoryName) VALUES (1, 'Desserts');
 
 INSERT INTO menu_items (CategoryID, ItemName, Description, Price, ImageURL)
 VALUES (1, 'Cheese Burger', 'Beef patty, cheddar, lettuce and tomato', 8.00, 'assets/burger.jpg');
