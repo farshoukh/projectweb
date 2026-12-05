@@ -1,6 +1,8 @@
 <?php
 require 'includes/superadmin-auth.php';
+require 'includes/items-images.php';
 
+// One page edits or deletes either a store or a user, depending on the URL.
 $show_stores = isset($_GET['store_id']);
 $deleting = ($_GET['delete'] ?? '') === '1';
 $submitted = $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -14,6 +16,7 @@ $error = '';
 $record = null;
 $own_account = !$show_stores && $record_id === $admin_id;
 
+// Verify that a submitted form came from the current admin session.
 $_SESSION['superadmin_token'] ??= bin2hex(random_bytes(32));
 if ($submitted) {
     $token = (string) filter_input(INPUT_POST, 'token');
@@ -38,6 +41,7 @@ try {
         }
     }
 
+    // A submission locks the target row while the page validates and saves it.
     $sql = $show_stores
         ? 'SELECT StoreName, PageID, OwnerID FROM shops WHERE StoreID = ?'
         : 'SELECT FullName, Email FROM users WHERE UserID = ?';
@@ -87,10 +91,13 @@ try {
         }
     }
 
+    // Apply only a valid submission. A regular page visit stops at displaying the form.
     if ($submitted && $error !== '') {
         $conn->rollback();
     } elseif ($submitted) {
+        $photosToRemove = [];
         if ($deleting) {
+            $photosToRemove = menuImagesForDeletion($conn, $record_id, $show_stores);
             $sql = $show_stores ? 'DELETE FROM shops WHERE StoreID = ?' : 'DELETE FROM users WHERE UserID = ?';
             $stmt = $conn->prepare($sql);
             $stmt->bind_param('i', $record_id);
@@ -104,7 +111,11 @@ try {
 
         $stmt->execute();
         $conn->commit();
+        foreach ($photosToRemove as $photo) {
+            removeMenuImage($photo);
+        }
 
+        // The listing displays this message after the redirect.
         $_SESSION['superadmin_notice'] = $record_type . ($deleting ? ' deleted.' : ' saved.');
         header('Location: ' . $back_url, true, 303);
         exit;
@@ -114,6 +125,7 @@ try {
         $conn->rollback();
     }
 
+    // MySQL uses error 1062 when a value conflicts with a unique column.
     if ($e->getCode() === 1062) {
         $error = $show_stores ? 'This menu link is already taken.' : 'This email address is already in use.';
     } else {

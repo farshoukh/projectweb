@@ -22,11 +22,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = $result->fetch_assoc();
 
     // Check email and password
-    if ($user && password_verify($password, $user["Password"])) {
+    if ($user && password_verify($password, $user["PasswordHash"])) {
 
         session_regenerate_id(true);
 
         // Save user info in the session
+        $_SESSION["loggedin"] = true;
         $_SESSION["user_id"] = $user["UserID"];
         $_SESSION["user_name"] = $user["FullName"];
 

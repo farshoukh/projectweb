@@ -146,6 +146,7 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage QR</title>
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/navigation.css">
     <!--  Google Fonts: preconnect speeds up loading the font, then the DM Sans font is imported -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,28 +156,12 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
 
 <body>
 
-    <!-- Header -->
-    <header class="site-header">
-        <nav class="navbar container">
-
-            <a class="brand" href="home.php">
-                <img src="assets/logo.png" alt="logo" class="brand-logo">
-                <span>qr<span class="brand-two">2</span>menu</span>
-            </a>
-
-            <div class="nav-links">
-                <a class="nav-link active" href="home.php">Home</a>
-                <a class="nav-link" href="items.php">Items</a>
-                <?php if ((int) $user['IsSuperAdmin'] === 1): ?>
-                    <a class="nav-link" href="superadmin.php">Superadmin</a>
-                <?php endif; ?>
-            </div>
-
-            <div class="nav-actions">
-                <a class="button button-small" href="logout.php">Log out</a>
-            </div>
-        </nav>
-    </header>
+    <?php
+    $navPage = 'stores';
+    $navStore = $selected;
+    $navIsSuperAdmin = (int) $user['IsSuperAdmin'] === 1;
+    include 'includes/dashboard-nav.php';
+    ?>
 
     <main class="dashboard">
         <section class="qr-section">
@@ -252,6 +237,7 @@ $qr_url = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . url
 
         </section>
     </main>
+    <script src="script.js"></script>
 </body>
 
 </html>

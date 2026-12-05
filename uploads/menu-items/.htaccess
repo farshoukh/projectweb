@@ -1,0 +1,16 @@
+# Serve uploaded photos as static files and disable browsing the upload folder.
+Options -Indexes -ExecCGI -MultiViews
+
+<FilesMatch "^[a-f0-9]{32}\.(jpg|png|webp)$">
+    SetHandler default-handler
+</FilesMatch>
+
+# Deny requests for files that do not match the uploader's naming pattern.
+<FilesMatch "^(?![a-f0-9]{32}\.(jpg|png|webp)$)">
+    Require all denied
+</FilesMatch>
+
+# Ask browsers to honor the content type sent by Apache.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

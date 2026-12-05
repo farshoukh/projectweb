@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// byemhe l session
+// Clear the current session values and remove the stored session.
 session_unset();
 session_destroy();
 

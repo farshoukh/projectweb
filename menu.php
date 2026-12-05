@@ -1,5 +1,6 @@
 <?php
 require 'db.php';
+require 'includes/items-images.php';
 
 // Let each query report its own result.
 mysqli_report(MYSQLI_REPORT_OFF);
@@ -78,9 +79,10 @@ $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                     <h2><?php echo htmlspecialchars($category['CategoryName'], ENT_QUOTES, 'UTF-8'); ?></h2>
 
                     <?php foreach ($items as $item) { ?>
+                        <?php $imageUrl = menuImageUrl($item['ImageURL']); ?>
                         <div class="item">
-                            <?php if (!empty($item['ImageURL'])) { ?>
-                                <img src="<?php echo htmlspecialchars($item['ImageURL']); ?>"
+                            <?php if ($imageUrl !== null) { ?>
+                                <img src="<?php echo htmlspecialchars($imageUrl); ?>"
                                     alt="<?php echo htmlspecialchars($item['ItemName']); ?>" class="item-image" />
                             <?php } ?>
                             <div class="item-info">

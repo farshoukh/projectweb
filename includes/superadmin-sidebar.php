@@ -1,3 +1,4 @@
+<?php // The parent page sets $show_stores to select the active navigation link. ?>
 <?php if (!isset($show_stores)) {
     return;
 } ?>
@@ -7,6 +8,7 @@
             <img src="assets/logo.png" alt="" class="brand-logo">
             <span>qr<span class="brand-two">2</span>menu</span>
         </a>
+        <!-- JavaScript reveals this control when it can toggle the sidebar on small screens. -->
         <button class="admin-menu-toggle" type="button" hidden>
             <span></span>
             <span></span>

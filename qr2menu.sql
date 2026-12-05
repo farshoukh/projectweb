@@ -40,7 +40,7 @@ CREATE TABLE menu_items (
 );
 
 -- Demo account for a local installation: admin@gmail.com / admin123
-INSERT INTO users (FullName, Email, PasswordHash, IsSuperAdmin) VALUES ('admin', 'admin@gmail.com', '$2y$10$MXwBp2tt.NJLHY3Y6L8ApeUEjk/MuSfOp4K.aZIRrewHNciRT2Z56', '1');
+INSERT INTO users (FullName, Email, PasswordHash, IsSuperAdmin) VALUES ('admin', 'admin@gmail.com', '$2y$10$OQooz5y3SK/SZrmZB3W8WOE6oZgqktJqzVG4Qg7.8LO0FBGHscQeS', '1');
 
 
 INSERT INTO shops (OwnerID, StoreName, PageID) VALUES (1, 'Olive & Thyme', 'olive-thyme');

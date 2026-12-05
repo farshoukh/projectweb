@@ -93,4 +93,17 @@ p {
 .item-price {
   font-size: 18px;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Leave room for item names and prices on narrow phones. */
+@media (max-width: 380px) {
+  .item {
+    gap: 10px;
+  }
+
+  .item-image {
+    width: 60px;
+    height: 52px;
+  }
 }

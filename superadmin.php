@@ -1,5 +1,6 @@
 <?php
 require 'includes/superadmin-auth.php';
+require 'includes/items-images.php';
 
 $notice = $_SESSION['superadmin_notice'] ?? '';
 unset($_SESSION['superadmin_notice']);
@@ -10,6 +11,7 @@ $show_stores = ($_GET['view'] ?? '') === 'stores' || isset($_GET['user_id']) || 
 $heading = 'Users';
 $error = '';
 
+// A user ID narrows the store list to one owner.
 if (isset($_GET['user_id'])) {
     $user_id = filter_input(INPUT_GET, 'user_id', FILTER_VALIDATE_INT) ?: null;
     $stmt = $conn->prepare('SELECT FullName FROM users WHERE UserID = ?');
@@ -22,6 +24,7 @@ if (isset($_GET['user_id'])) {
     }
 }
 
+// The route selects one store's menu, a list of stores, or the list of users.
 if ($error === '' && isset($_GET['store_id'])) {
     $store_id = filter_input(INPUT_GET, 'store_id', FILTER_VALIDATE_INT) ?: null;
     $stmt = $conn->prepare('SELECT StoreName, PageID, OwnerID FROM shops WHERE StoreID = ?');
@@ -54,6 +57,7 @@ if ($error === '' && isset($_GET['store_id'])) {
             ORDER BY shops.StoreID ASC';
     $shops = $conn->query($sql)->fetch_all(MYSQLI_ASSOC);
 } elseif ($error === '') {
+    // Count stores while keeping users who have no stores yet.
     $sql = 'SELECT users.UserID, users.FullName, users.Email, COUNT(shops.StoreID) AS StoreCount
             FROM users LEFT JOIN shops ON users.UserID = shops.OwnerID
             GROUP BY users.UserID, users.FullName, users.Email
@@ -86,6 +90,7 @@ if ($error !== '') {
     <?php include 'includes/superadmin-sidebar.php'; ?>
 
     <main class="superadmin">
+        <!-- Keep a route back to the list that opened this record. -->
         <?php if (isset($_GET['user_id']) || isset($_GET['store_id'])): ?>
             <nav class="admin-path">
                 <?php if (isset($_GET['user_id'])): ?>
@@ -155,9 +160,10 @@ if ($error !== '') {
                         <?php endif; ?>
 
                         <?php foreach ($items as $item): ?>
+                            <?php $imageUrl = menuImageUrl($item['ImageURL']); ?>
                             <div class="item">
-                                <?php if (!empty($item['ImageURL'])): ?>
-                                    <img src="<?= htmlspecialchars($item['ImageURL']) ?>" alt="" class="item-image" loading="lazy"
+                                <?php if ($imageUrl !== null): ?>
+                                    <img src="<?= htmlspecialchars($imageUrl) ?>" alt="" class="item-image" loading="lazy"
                                         referrerpolicy="no-referrer">
                                 <?php endif; ?>
                                 <div class="item-info">
@@ -190,6 +196,7 @@ if ($error !== '') {
                                 <?php
                                 $store_link = 'superadmin.php?view=stores&store_id=' . $shop['StoreID'];
                                 $edit_link = 'superadmin-edit.php?store_id=' . $shop['StoreID'];
+                                // Preserve the user's store list as context when opening or editing a store.
                                 if ($selected_user) {
                                     $store_link .= '&user_id=' . $user_id;
                                     $edit_link .= '&from_user=1';
@@ -246,7 +253,8 @@ if ($error !== '') {
                                 </td>
                                 <td class="admin-table-action">
                                     <div class="admin-row-actions">
-                                        <a class="admin-action-link" href="superadmin.php?user_id=<?= $user['UserID'] ?>">View stores</a>
+                                        <a class="admin-action-link" href="superadmin.php?user_id=<?= $user['UserID'] ?>">View
+                                            stores</a>
                                         <a class="admin-action-link" href="<?= htmlspecialchars($edit_link) ?>">Edit</a>
                                         <?php if ((int) $user['UserID'] !== $admin_id): ?>
                                             <a class="admin-action-link admin-delete-link"

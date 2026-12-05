@@ -10,15 +10,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
 
     // Hash the password for security
-    $passwordHash = password_hash($_POST["password"], PASSWORD_DEFAULT);
+    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 
     // Insert a new user into the database
     $sql = "INSERT INTO users (FullName, Email, PasswordHash)
             VALUES (?, ?, ?)";
 
+    // Set the values for the SQL query
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sss", $name, $email, $password);
+
     try {
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("sss", $name, $email, $passwordHash);
         $stmt->execute();
 
         // Open the login page if registration is successful

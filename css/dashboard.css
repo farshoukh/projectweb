@@ -30,23 +30,10 @@ p {
 
 /* ---------- Header and navigation ---------- */
 
-.site-header {
-  background-color: white;
-  border-bottom: 1px solid var(--border);
-}
-
 .container {
   max-width: 1000px;
   margin: 0 auto;
   padding: 0 20px;
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 15px;
-  padding-bottom: 15px;
 }
 
 .brand {
@@ -65,18 +52,6 @@ p {
 
 .brand-two {
   color: var(--accent);
-}
-
-.nav-links {
-  display: flex;
-  gap: 10px;
-}
-
-.nav-link {
-  padding: 8px 16px;
-  text-decoration: none;
-  color: var(--text);
-  font-weight: 500;
 }
 
 /* ---------- Buttons ---------- */
@@ -234,6 +209,11 @@ p {
   border: 1px solid #cb2020;
 }
 
+.store-delete-note {
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
 /* QR code on the right */
 .qr-preview {
   text-align: center;
@@ -243,6 +223,7 @@ p {
   display: block;
   width: 200px;
   height: 200px;
+  max-width: 100%;
   margin-bottom: 15px;
   padding: 10px;
   border: 1px solid var(--border);
@@ -253,74 +234,7 @@ p {
   margin: 0 3px;
 }
 
-/* ---------- Items page ---------- */
-
-.items-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.items-top h1 {
-  margin: 0;
-}
-
-.item-search {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.item-search label {
-  width: 100%;
-  font-weight: 600;
-}
-
-.item-search input[type="search"] {
-  padding: 10px;
-  width: 220px;
-  max-width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-family: inherit;
-}
-
-.items-section button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-/* Add category form */
-.add-category-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  margin-bottom: 25px;
-  justify-content: flex-end;
-}
-
-.add-category-form input {
-  display: block;
-  width: 300px;
-  max-width: 100%;
-  margin-top: 5px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-family: inherit;
-}
-
-.item-search input:focus,
-.add-category-form input:focus,
-.add-item-form input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
+/* ---------- Superadmin menu preview ---------- */
 
 /* Category cards */
 .categories {
@@ -344,11 +258,6 @@ p {
   margin-bottom: 15px;
   background-color: var(--accent-light);
   border-bottom: 1px solid var(--border);
-}
-
-.items-section .category-header h2 {
-  font-size: 18px;
-  overflow-wrap: anywhere;
 }
 
 /* One item row */
@@ -376,7 +285,6 @@ p {
   overflow-wrap: anywhere;
 }
 
-.items-section .item-info h3,
 .item-info h4 {
   margin-bottom: 5px;
 }
@@ -389,82 +297,6 @@ p {
 .item-price {
   font-size: 18px;
   font-weight: 700;
-}
-
-/* Expand the form when an item or category needs editing. */
-.category-edit {
-  margin: 0 20px 15px;
-}
-
-.items-section .item {
-  flex-wrap: wrap;
-}
-
-.item-edit {
-  flex-basis: 100%;
-}
-
-.category-edit summary,
-.item-edit summary {
-  width: fit-content;
-  margin-bottom: 8px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Item form inside each category. */
-.add-item-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  padding: 15px 20px;
-  background-color: #fafafa;
-  border-top: 1px solid var(--border);
-}
-
-.add-category-form label,
-.add-item-form label {
-  max-width: 100%;
-}
-
-.add-item-form input[type="text"],
-.add-item-form input[type="number"] {
-  display: block;
-  max-width: 100%;
-  margin-top: 5px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-family: inherit;
-}
-
-.store-selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0;
-}
-
-.store-link {
-  padding: 8px 18px;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  background-color: white;
-  color: #333;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.store-link:hover {
-  border-color: #ff6500;
-  color: #ff6500;
-}
-
-.store-link.active {
-  background-color: #ff6500;
-  border-color: #ff6500;
-  color: white;
 }
 
 /* ---------- Superadmin page ---------- */
@@ -921,18 +753,7 @@ p {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 600px) {
-  .navbar {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
   .item {
     flex-wrap: wrap;
-  }
-
-  .items-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
   }
 }
